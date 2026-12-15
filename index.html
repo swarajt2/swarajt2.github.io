@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwarajT2 Labs — Fast, Local-First Browser Extensions &amp; Developer Tools</title>
+  <meta name="description" content="Independent software studio building 100% local-first browser extensions and zero-dependency developer kits: PromptDock, TableSnap, and ExtShip MV3 Starter Kit." />
+  <style>
+    :root { --bg:#090c14; --surface:#121724; --border:#232e47; --text:#eef2f8; --muted:#97a5bf; --blue:#60a5fa; --emerald:#34d399; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+    .container { max-width:960px; margin:0 auto; padding:36px 20px; }
+    .hero { text-align:center; padding:24px 0 42px; }
+    .pill { display:inline-block; background:rgba(96,165,250,.12); border:1px solid rgba(96,165,250,.35); color:var(--blue); padding:4px 13px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:14px; }
+    h1 { font-size:clamp(28px,5vw,44px); margin:0 0 12px; letter-spacing:-0.025em; }
+    .sub { max-width:600px; margin:0 auto; color:var(--muted); font-size:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; margin:20px 0 44px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:10px; }
+    .tag { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+    .card h2 { margin:0; font-size:20px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .price { font-weight:800; font-size:16px; margin-top:4px; }
+    .links { display:flex; gap:10px; margin-top:auto; padding-top:8px; flex-wrap:wrap; }
+    a.btn { padding:9px 14px; border-radius:9px; border:1px solid var(--border); color:#fff; text-decoration:none; font-weight:600; font-size:13px; background:#192236; }
+    a.btn.primary { border-color:rgba(255,255,255,.2); }
+    footer { border-top:1px solid var(--border); padding-top:20px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="pill">100% Local-First · Pay Once · Zero Subscriptions</div>
+      <h1>Small, Sharp Tools That Respect Your Privacy</h1>
+      <p class="sub">No accounts, no cloud tracking, no $15/month subscription bloat. Browser extensions and developer kits built to run locally at full speed.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="tag" style="color:var(--blue);">AI Productivity Extension</div>
+        <h2>PromptDock</h2>
+        <p>Unified cross-AI folders, <code>/slash</code> prompt templates with dynamic <code>{{variables}}</code>, and 1-click Markdown/JSON export for ChatGPT, Claude, Gemini &amp; Perplexity.</p>
+        <div class="price">Free forever · $29 Pro Lifetime</div>
+        <div class="links">
+          <a class="btn primary" style="background:linear-gradient(135deg,#2563eb,#7c3aed);" href="https://swarajt2.github.io/promptdock/">Visit PromptDock</a>
+          <a class="btn" href="https://swarajt2.github.io/promptdock/templates.html">24 Free Prompts</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tag" style="color:var(--emerald);">Data &amp; Spreadsheet Extension</div>
+        <h2>TableSnap</h2>
+        <p>1-click extract any HTML or ARIA webpage table into native multi-sheet Excel (<code>.xlsx</code>), UTF-8 CSV, Google Sheets TSV, Markdown, or JSON with span expansion &amp; number cleaning.</p>
+        <div class="price">Free forever · $19 Pro Lifetime</div>
+        <div class="links">
+          <a class="btn primary" style="background:linear-gradient(135deg,#059669,#0284c7);" href="https://swarajt2.github.io/tablesnap/">Visit TableSnap</a>
+          <a class="btn" href="https://swarajt2.github.io/tablesnap/#converter">Free Converter</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tag" style="color:var(--amber);">Developer Boilerplate</div>
+        <h2>ExtShip MV3 Kit</h2>
+        <p>Ship monetized Chrome, Edge &amp; Firefox MV3 extensions in an afternoon. Zero npm deps, Dodo Payments MoR + offline ECDSA P-256 keys, and automated Firefox AMO v5 publishing.</p>
+        <div class="price">$39 Commercial Lifetime</div>
+        <div class="links">
+          <a class="btn primary" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#111;" href="https://swarajt2.github.io/extship/">Visit ExtShip</a>
+          <a class="btn" href="https://swarajt2.github.io/extship/#validator">Manifest Validator</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 SwarajT2 Labs</div>
+      <div><a href="https://github.com/swarajt2">GitHub</a> · <a href="https://swarajt2.github.io/promptdock/privacy.html">Privacy-First Pledge</a></div>
+    </footer>
+  </div>
+</body>
+</html>
