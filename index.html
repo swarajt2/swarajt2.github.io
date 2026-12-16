@@ -5,120 +5,279 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SwarajT2 Labs — Fast, Local-First Browser Extensions &amp; Developer Tools</title>
   <meta name="description" content="Independent software studio building 100% local-first browser extensions and zero-dependency developer kits: PromptDock, TableSnap, and ExtShip MV3 Starter Kit." />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#090c14; --surface:#121724; --border:#232e47; --text:#eef2f8; --muted:#97a5bf; --blue:#60a5fa; --emerald:#34d399; --amber:#f59e0b; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
-    .container { max-width:960px; margin:0 auto; padding:36px 20px; }
-    .hero { text-align:center; padding:24px 0 42px; }
-    .pill { display:inline-block; background:rgba(96,165,250,.12); border:1px solid rgba(96,165,250,.35); color:var(--blue); padding:4px 13px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:14px; }
-    h1 { font-size:clamp(28px,5vw,44px); margin:0 0 12px; letter-spacing:-0.025em; }
-    .sub { max-width:600px; margin:0 auto; color:var(--muted); font-size:16px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; margin:20px 0 44px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:10px; }
-    .tag { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
-    .card h2 { margin:0; font-size:20px; }
-    .card p { margin:0; color:var(--muted); font-size:14px; }
-    .price { font-weight:800; font-size:16px; margin-top:4px; }
-    .links { display:flex; gap:10px; margin-top:auto; padding-top:8px; flex-wrap:wrap; }
-    a.btn { padding:9px 14px; border-radius:9px; border:1px solid var(--border); color:#fff; text-decoration:none; font-weight:600; font-size:13px; background:#192236; }
-    a.btn.primary { border-color:rgba(255,255,255,.2); }
-    footer { border-top:1px solid var(--border); padding-top:20px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    footer a { color:var(--muted); }
+    :root{--bg:#07090f;--surface:#0d111b;--surface2:#111726;--border:rgba(148,163,200,.14);--border2:rgba(148,163,200,.26);--text:#eef2fa;--muted:#9aa7c2;--indigo:#818cf8;--cyan:#22d3ee;--emerald:#34d399;--amber:#fbbf24;--grad:linear-gradient(135deg,#6366f1,#22d3ee);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    code{font-family:var(--mono);font-size:.88em;background:rgba(129,140,248,.1);border:1px solid var(--border);padding:1px 6px;border-radius:6px;color:#c7d2fe}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+    :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+    /* nav */
+    nav{position:sticky;top:0;z-index:50;background:rgba(7,9,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+    .logo{width:24px;height:24px;border-radius:7px;background:var(--grad);box-shadow:0 0 18px rgba(99,102,241,.55)}
+    .nav-links{display:flex;gap:4px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:7px 12px;border-radius:8px;transition:.2s}
+    .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+    .nav-links a.cta{color:#07090f;background:#eef2fa;font-weight:600}
+    .nav-links a.cta:hover{background:#fff}
+    /* hero */
+    .hero{position:relative;text-align:center;padding:96px 0 80px;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,200,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,200,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,#000 30%,transparent 78%);pointer-events:none}
+    .hero::after{content:"";position:absolute;left:50%;top:-180px;width:900px;height:620px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(99,102,241,.32),rgba(34,211,238,.1) 55%,transparent 75%);pointer-events:none}
+    .hero .wrap{position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);background:rgba(13,17,27,.7);color:#c7d2fe;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:500;margin-bottom:26px}
+    .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+    h1{font-size:clamp(34px,6.2vw,68px);line-height:1.04;letter-spacing:-.035em;margin:0 auto 22px;max-width:860px;font-weight:800}
+    .grad{background:linear-gradient(100deg,#a5b4fc 0%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{max-width:620px;margin:0 auto 34px;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+    .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;border:1px solid var(--border2);color:var(--text);text-decoration:none;font-weight:600;font-size:14px;background:rgba(255,255,255,.03);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+    .btn:hover{border-color:rgba(165,180,252,.6);background:rgba(129,140,248,.1);transform:translateY(-1px)}
+    .btn.primary{background:var(--grad);border-color:transparent;color:#06080d;box-shadow:0 6px 24px -6px rgba(99,102,241,.7)}
+    .btn.primary:hover{box-shadow:0 8px 30px -4px rgba(34,211,238,.55);background:var(--grad)}
+    .btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+    /* sections */
+    section.block{padding:56px 0}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+    .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+    h2.title{margin:0;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.025em;line-height:1.15}
+    .sec-sub{color:var(--muted);max-width:480px;margin:0;font-size:15px}
+    /* bento */
+    .bento{display:grid;gap:16px;grid-template-columns:repeat(6,1fr)}
+    .card{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:border-color .25s,transform .25s}
+    .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at 100% 0,var(--glow,rgba(99,102,241,.14)),transparent 60%);pointer-events:none;transition:opacity .3s}
+    .card:hover{border-color:var(--border2);transform:translateY(-2px)}
+    .card>*{position:relative}
+    .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
+    .card h3{margin:0;font-size:21px;letter-spacing:-.02em}
+    .card p{margin:0;color:var(--muted);font-size:14.5px}
+    .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#6ee7b7;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);padding:3px 10px;border-radius:999px}
+    .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:pulse 2s infinite}
+    @keyframes pulse{50%{opacity:.35}}
+    .badge{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--border2);padding:3px 10px;border-radius:999px}
+    .price{font-weight:700;font-size:15px;margin-top:2px;color:var(--text)}
+    .price span{color:var(--muted);font-weight:500}
+    .links{display:flex;gap:10px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+    .preview{background:#05070c;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:12px;color:#b6c2dd;margin:6px 0}
+    .pv-bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.02)}
+    .pv-bar b{width:9px;height:9px;border-radius:50%;background:#2a3350}
+    .pv-body{padding:12px 14px;line-height:1.7;overflow-x:auto;white-space:pre}
+    .k{color:#818cf8}.s{color:#34d399}.n{color:#fbbf24}.d{color:#64748b}
+    .api-grid{grid-template-columns:repeat(3,1fr)}
+    .api-grid .card{grid-column:auto}
+    /* tools strip */
+    .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .tool{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-decoration:none;transition:.25s}
+    .tool:hover{border-color:rgba(34,211,238,.5);background:var(--surface2);transform:translateY(-2px)}
+    .tool strong{font-size:15px;letter-spacing:-.01em}
+    .tool span{color:var(--muted);font-size:13px}
+    .tool em{font-style:normal;color:var(--cyan);font-size:13px;font-weight:600;margin-top:6px}
+    .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(99,102,241,.14);border:1px solid rgba(129,140,248,.3);color:#a5b4fc;font-family:var(--mono);font-size:13px;margin-bottom:6px}
+    /* philosophy */
+    .philo{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+    .philo .big{padding:36px}
+    .philo h2{margin:0 0 14px;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.025em;line-height:1.15}
+    .pillars{display:grid;gap:12px}
+    .pillar{display:flex;gap:14px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+    .pillar .ico{flex:none;margin:0}
+    .pillar b{display:block;font-size:15px}
+    .pillar p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+    /* footer */
+    footer{margin-top:48px;border-top:1px solid var(--border);padding:32px 0 44px;color:var(--muted);font-size:13.5px}
+    .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    footer a{color:var(--muted);text-decoration:none;transition:color .2s}
+    footer a:hover{color:var(--text)}
+    .foot nav,.foot .fl{display:flex;gap:18px;flex-wrap:wrap}
+    @media(max-width:960px){
+      .bento{grid-template-columns:repeat(2,1fr)}
+      .c2,.c3,.c4{grid-column:span 1}
+      .bento .c4{grid-column:span 2}
+      .api-grid{grid-template-columns:1fr}
+      .tools{grid-template-columns:repeat(2,1fr)}
+      .philo{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .wrap{padding:0 18px}
+      .hero{padding:64px 0 52px}
+      .bento,.tools{grid-template-columns:1fr}
+      .bento .c4{grid-column:span 1}
+      .nav-links a:not(.cta){display:none}
+      section.block{padding:40px 0}
+      .philo .big{padding:26px}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
-      <div class="pill">100% Local-First · Pay Once · Zero Subscriptions</div>
-      <h1>Small, Sharp Tools That Respect Your Privacy</h1>
+  <nav aria-label="Primary">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>SwarajT2 Labs</a>
+      <div class="nav-links">
+        <a href="#apis">APIs</a>
+        <a href="#products">Products</a>
+        <a href="#tools">Free Tools</a>
+        <a href="#philosophy">Philosophy</a>
+        <a class="cta" href="https://github.com/swarajt2">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="eyebrow"><i></i>100% Local-First · Pay Once · Zero Subscriptions</div>
+      <h1>Small, Sharp Tools That <span class="grad">Respect Your Privacy</span></h1>
       <p class="sub">No accounts, no cloud tracking, no $15/month subscription bloat. Browser extensions and developer kits built to run locally at full speed.</p>
-    </section>
-
-    <section class="grid">
-      <div class="card">
-        <div class="tag" style="color:var(--blue);">AI Productivity Extension</div>
-        <h2>PromptDock</h2>
-        <p>Unified cross-AI folders, <code>/slash</code> prompt templates with dynamic <code>{{variables}}</code>, and 1-click Markdown/JSON export for ChatGPT, Claude, Gemini &amp; Perplexity.</p>
-        <div class="price">Free forever · $29 Pro Lifetime</div>
-        <div class="links">
-          <a class="btn primary" style="background:linear-gradient(135deg,#2563eb,#7c3aed);" href="https://swarajt2.github.io/promptdock/">Visit PromptDock</a>
-          <a class="btn" href="https://swarajt2.github.io/promptdock/templates.html">24 Free Prompts</a>
-        </div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#products">Explore products</a>
+        <a class="btn" href="#apis">Edge Micro-APIs</a>
       </div>
+    </div>
+  </header>
 
-      <div class="card">
-        <div class="tag" style="color:var(--emerald);">Data &amp; Spreadsheet Extension</div>
-        <h2>TableSnap</h2>
-        <p>1-click extract any HTML or ARIA webpage table into native multi-sheet Excel (<code>.xlsx</code>), UTF-8 CSV, Google Sheets TSV, Markdown, or JSON with span expansion &amp; number cleaning.</p>
-        <div class="price">Free forever · $19 Pro Lifetime</div>
-        <div class="links">
-          <a class="btn primary" style="background:linear-gradient(135deg,#059669,#0284c7);" href="https://swarajt2.github.io/tablesnap/">Visit TableSnap</a>
-          <a class="btn" href="https://swarajt2.github.io/tablesnap/#converter">Free Converter</a>
+  <main>
+    <section class="block" id="apis">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><div class="kicker">Live Edge Micro-APIs</div><h2 class="title">Edge Micro-APIs on RapidAPI</h2></div>
+          <p class="sec-sub">Global sub-50ms edge APIs for developers, AI agents, n8n/Make workflows, and B2B apps. Free tier + from $9.99/mo.</p>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="tag" style="color:var(--emerald);">WooCommerce India B2B Plugin</div>
-        <h2>GSTSnap for WooCommerce</h2>
-        <p>Automatic CGST+SGST vs IGST splits, Mod-36 checkout GSTIN validation, printable HSN Tax Invoices, and 1-click monthly GSTR-1 B2B/B2CS/HSN CSV exports.</p>
-        <div class="price">Free Plugin · $39 Pro One-Time</div>
-        <div class="links">
-          <a class="btn primary" style="background:linear-gradient(135deg,#059669,#0d9488);" href="https://swarajt2.github.io/gstsnap/">Visit GSTSnap</a>
-          <a class="btn" href="https://swarajt2.github.io/gstsnap/#calculator">Free GST Calc</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="tag" style="color:var(--amber);">Developer Boilerplate</div>
-        <h2>ExtShip MV3 Kit</h2>
-        <p>Ship monetized Chrome, Edge &amp; Firefox MV3 extensions in an afternoon. Zero npm deps, Dodo Payments MoR + offline ECDSA P-256 keys, and automated Firefox AMO v5 publishing.</p>
-        <div class="price">$39 Commercial Lifetime</div>
-        <div class="links">
-          <a class="btn primary" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#111;" href="https://swarajt2.github.io/extship/">Visit ExtShip</a>
-          <a class="btn" href="https://swarajt2.github.io/extship/#validator">Manifest Validator</a>
-        </div>
-      </div>
-    </section>
-
-    <h2 style="text-align:center;margin:8px 0 6px;font-size:24px;">Edge Micro-APIs on RapidAPI</h2>
-    <p style="text-align:center;color:var(--muted);margin:0 0 20px;font-size:14px;">Global sub-50ms edge APIs for developers, AI agents, n8n/Make workflows, and B2B apps. Free tier + from $9.99/mo.</p>
-    <section class="grid">
-      <div class="card">
-        <div class="tag" style="color:var(--blue);">Email &amp; Lead Hygiene API</div>
-        <h2>MailGuard API</h2>
-        <p>Single &amp; batch (50/req) email verification, disposable &amp; role-account detection, typo suggestions, and live MX/SPF/DMARC deliverability scoring.</p>
-        <div class="price">Free 100/mo · Pro $9.99/mo</div>
-        <div class="links">
-          <a class="btn primary" style="background:linear-gradient(135deg,#2563eb,#0284c7);" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene">Subscribe on RapidAPI</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="tag" style="color:var(--emerald);">AI &amp; RAG Extraction API</div>
-        <h2>CleanMD API</h2>
-        <p>Convert any public URL into clean, token-efficient Markdown with OpenGraph metadata, JSON-LD structured data, links, and <code>llms.txt</code> AI-readiness checks.</p>
-        <div class="price">Free 100/mo · Pro $9.99/mo</div>
-        <div class="links">
-          <a class="btn primary" style="background:linear-gradient(135deg,#059669,#0284c7);" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/cleanmd-website-to-llm-markdown">Subscribe on RapidAPI</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="tag" style="color:var(--amber);">India B2B &amp; FinTech API</div>
-        <h2>IndiaBiz Utility API</h2>
-        <p>Official Mod-36 GSTIN checksum validation, PAN entity decoder, CGST/SGST/IGST invoice tax calculator, live RBI IFSC bank lookup, and NPCI UPI payment URIs.</p>
-        <div class="price">Free 100/mo · Pro $9.99/mo</div>
-        <div class="links">
-          <a class="btn primary" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#111;" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility">Subscribe on RapidAPI</a>
+        <div class="bento api-grid">
+          <article class="card" style="--glow:rgba(99,102,241,.2)">
+            <div class="row"><div class="tag" style="color:var(--indigo)">Email &amp; Lead Hygiene API</div><span class="live">LIVE</span></div>
+            <h3>MailGuard API</h3>
+            <p>Single &amp; batch (50/req) email verification, disposable &amp; role-account detection, typo suggestions, and live MX/SPF/DMARC deliverability scoring.</p>
+            <div class="preview" aria-hidden="true"><div class="pv-bar"><b></b><b></b><b></b></div><div class="pv-body"><span class="d">// GET /verify</span>
+{ <span class="k">"valid"</span>: <span class="s">true</span>,
+  <span class="k">"disposable"</span>: <span class="n">false</span>,
+  <span class="k">"mx"</span>: <span class="s">"ok"</span> }</div></div>
+            <div class="price">Free 100/mo · <span>Pro $9.99/mo</span></div>
+            <div class="links"><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene">Subscribe on RapidAPI</a></div>
+          </article>
+          <article class="card" style="--glow:rgba(52,211,153,.17)">
+            <div class="row"><div class="tag" style="color:var(--emerald)">AI &amp; RAG Extraction API</div><span class="live">LIVE</span></div>
+            <h3>CleanMD API</h3>
+            <p>Convert any public URL into clean, token-efficient Markdown with OpenGraph metadata, JSON-LD structured data, links, and <code>llms.txt</code> AI-readiness checks.</p>
+            <div class="preview" aria-hidden="true"><div class="pv-bar"><b></b><b></b><b></b></div><div class="pv-body"><span class="d">// GET /convert?url=…</span>
+<span class="k">#</span> Page title
+Clean, token-efficient
+<span class="s">markdown</span> output…</div></div>
+            <div class="price">Free 100/mo · <span>Pro $9.99/mo</span></div>
+            <div class="links"><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/cleanmd-website-to-llm-markdown">Subscribe on RapidAPI</a></div>
+          </article>
+          <article class="card" style="--glow:rgba(251,191,36,.15)">
+            <div class="row"><div class="tag" style="color:var(--amber)">India B2B &amp; FinTech API</div><span class="live">LIVE</span></div>
+            <h3>IndiaBiz Utility API</h3>
+            <p>Official Mod-36 GSTIN checksum validation, PAN entity decoder, CGST/SGST/IGST invoice tax calculator, live RBI IFSC bank lookup, and NPCI UPI payment URIs.</p>
+            <div class="preview" aria-hidden="true"><div class="pv-bar"><b></b><b></b><b></b></div><div class="pv-body"><span class="d">// GET /gstin/validate</span>
+{ <span class="k">"checksum"</span>: <span class="s">true</span>,
+  <span class="k">"type"</span>: <span class="s">"GSTIN"</span> }</div></div>
+            <div class="price">Free 100/mo · <span>Pro $9.99/mo</span></div>
+            <div class="links"><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility">Subscribe on RapidAPI</a></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <footer>
+    <section class="block" id="products">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><div class="kicker">Extensions &amp; Developer Products</div><h2 class="title">Pay once. Own it.</h2></div>
+          <p class="sec-sub">Browser extensions, a WooCommerce plugin and a developer kit — free tiers where possible, one-time Pro pricing.</p>
+        </div>
+        <div class="bento">
+          <article class="card c4" style="--glow:rgba(99,102,241,.22)">
+            <div class="row"><div class="tag" style="color:var(--indigo)">AI Productivity Extension</div><span class="badge">Free + Pro</span></div>
+            <h3>PromptDock</h3>
+            <p>Unified cross-AI folders, <code>/slash</code> prompt templates with dynamic <code>{{variables}}</code>, and 1-click Markdown/JSON export for ChatGPT, Claude, Gemini &amp; Perplexity.</p>
+            <div class="preview" aria-hidden="true"><div class="pv-bar"><b></b><b></b><b></b></div><div class="pv-body"><span class="k">/summarize</span> <span class="d">→</span> Summarize <span class="n">{{topic}}</span> in <span class="n">{{tone}}</span> tone
+<span class="k">/review</span>    <span class="d">→</span> Review this <span class="n">{{language}}</span> code…</div></div>
+            <div class="price">Free forever · <span>$29 Pro Lifetime</span></div>
+            <div class="links">
+              <a class="btn primary" href="https://swarajt2.github.io/promptdock/">Visit PromptDock</a>
+              <a class="btn" href="https://swarajt2.github.io/promptdock/templates.html">24 Free Prompts</a>
+            </div>
+          </article>
+          <article class="card c2" style="--glow:rgba(34,211,238,.17)">
+            <div class="row"><div class="tag" style="color:var(--cyan)">Data &amp; Spreadsheet Extension</div><span class="badge">Free + Pro</span></div>
+            <h3>TableSnap</h3>
+            <p>1-click extract any HTML or ARIA webpage table into native multi-sheet Excel (<code>.xlsx</code>), UTF-8 CSV, Google Sheets TSV, Markdown, or JSON with span expansion &amp; number cleaning.</p>
+            <div class="price">Free forever · <span>$19 Pro Lifetime</span></div>
+            <div class="links">
+              <a class="btn primary sm" href="https://swarajt2.github.io/tablesnap/">Visit TableSnap</a>
+              <a class="btn sm" href="https://swarajt2.github.io/tablesnap/#converter">Free Converter</a>
+            </div>
+          </article>
+          <article class="card c3" style="--glow:rgba(52,211,153,.17)">
+            <div class="row"><div class="tag" style="color:var(--emerald)">WooCommerce India B2B Plugin</div><span class="badge">Free + Pro</span></div>
+            <h3>GSTSnap for WooCommerce</h3>
+            <p>Automatic CGST+SGST vs IGST splits, Mod-36 checkout GSTIN validation, printable HSN Tax Invoices, and 1-click monthly GSTR-1 B2B/B2CS/HSN CSV exports.</p>
+            <div class="price">Free Plugin · <span>$39 Pro One-Time</span></div>
+            <div class="links">
+              <a class="btn primary sm" href="https://swarajt2.github.io/gstsnap/">Visit GSTSnap</a>
+              <a class="btn sm" href="https://swarajt2.github.io/gstsnap/#calculator">Free GST Calc</a>
+            </div>
+          </article>
+          <article class="card c3" style="--glow:rgba(251,191,36,.15)">
+            <div class="row"><div class="tag" style="color:var(--amber)">Developer Boilerplate</div><span class="badge">One-time</span></div>
+            <h3>ExtShip MV3 Kit</h3>
+            <p>Ship monetized Chrome, Edge &amp; Firefox MV3 extensions in an afternoon. Zero npm deps, Dodo Payments MoR + offline ECDSA P-256 keys, and automated Firefox AMO v5 publishing.</p>
+            <div class="price">$39 <span>Commercial Lifetime</span></div>
+            <div class="links">
+              <a class="btn primary sm" href="https://swarajt2.github.io/extship/">Visit ExtShip</a>
+              <a class="btn sm" href="https://swarajt2.github.io/extship/#validator">Manifest Validator</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tools">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><div class="kicker">Free Interactive Web Tools</div><h2 class="title">Try them right in your browser</h2></div>
+          <p class="sec-sub">No sign-up. Everything runs locally on your device.</p>
+        </div>
+        <div class="tools">
+          <a class="tool" href="https://swarajt2.github.io/promptdock/templates.html"><div class="ico">AI</div><strong>24 AI Prompt Templates</strong><span>Copy-ready prompts for ChatGPT, Claude, Gemini &amp; more.</span><em>Open →</em></a>
+          <a class="tool" href="https://swarajt2.github.io/tablesnap/#converter"><div class="ico">&lt;/&gt;</div><strong>Online HTML Table Converter</strong><span>Turn HTML tables into CSV, Markdown or JSON.</span><em>Open →</em></a>
+          <a class="tool" href="https://swarajt2.github.io/gstsnap/#calculator"><div class="ico">₹</div><strong>India GST Calculator</strong><span>CGST/SGST/IGST splits in one click.</span><em>Open →</em></a>
+          <a class="tool" href="https://swarajt2.github.io/extship/#validator"><div class="ico">{ }</div><strong>MV3 Manifest Validator</strong><span>Catch Manifest V3 issues before you submit.</span><em>Open →</em></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="philosophy">
+      <div class="wrap philo">
+        <div class="card big" style="--glow:rgba(99,102,241,.22)">
+          <div class="kicker">Studio philosophy</div>
+          <h2>Local-first. <span class="grad">Privacy-first.</span></h2>
+          <p>Your data stays on your device. We build small, sharp tools with no accounts, no cloud tracking and no subscription bloat — fast because they run locally.</p>
+          <div class="links"><a class="btn" href="https://swarajt2.github.io/promptdock/privacy.html">Read the Privacy-First Pledge</a></div>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><div class="ico">01</div><div><b>Runs on your machine</b><p>Extensions work offline, at full speed.</p></div></div>
+          <div class="pillar"><div class="ico">02</div><div><b>Pay once, no subscriptions</b><p>One-time Pro pricing on extensions and kits.</p></div></div>
+          <div class="pillar"><div class="ico">03</div><div><b>No accounts, no tracking</b><p>Nothing to sign up for, nothing phoning home.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
       <div>&copy; 2026 SwarajT2 Labs</div>
-      <div><a href="https://github.com/swarajt2">GitHub</a> · <a href="https://swarajt2.github.io/promptdock/privacy.html">Privacy-First Pledge</a></div>
-    </footer>
-  </div>
+      <div class="fl"><a href="https://github.com/swarajt2">GitHub</a><a href="https://swarajt2.github.io/promptdock/privacy.html">Privacy-First Pledge</a></div>
+    </div>
+  </footer>
 </body>
 </html>
