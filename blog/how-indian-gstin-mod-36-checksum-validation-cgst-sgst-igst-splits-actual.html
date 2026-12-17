@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Indian GSTIN Mod-36 Checksum Validation &amp; CGST/SGST/IGST Splits Actually Work (JS + PHP Guide) | ST2 Engineering Blog</title>
+<meta name="description" content="Stop validating Indian GSTINs with regex alone. Complete walkthrough of the official Mod-36 checksum math, intra-state vs inter-state GST splits, working JS/PHP code, and a free edge API &amp; WooCommerce plugin." />
+<link rel="canonical" href="https://swarajt2.github.io/blog/how-indian-gstin-mod-36-checksum-validation-cgst-sgst-igst-splits-actual.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How Indian GSTIN Mod-36 Checksum Validation &amp; CGST/SGST/IGST Splits Actually Work (JS + PHP Guide)" />
+<meta property="og:description" content="Stop validating Indian GSTINs with regex alone. Complete walkthrough of the official Mod-36 checksum math, intra-state vs inter-state GST splits, working JS/PHP code, and a free edge API &amp; WooCommerce plugin." />
+<meta property="og:url" content="https://swarajt2.github.io/blog/how-indian-gstin-mod-36-checksum-validation-cgst-sgst-igst-splits-actual.html" />
+<meta property="og:site_name" content="ST2" />
+<link rel="alternate" type="application/rss+xml" title="ST2 Engineering Blog RSS" href="https://swarajt2.github.io/blog/rss.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How Indian GSTIN Mod-36 Checksum Validation & CGST/SGST/IGST Splits Actually Work (JS + PHP Guide)","description":"Stop validating Indian GSTINs with regex alone. Complete walkthrough of the official Mod-36 checksum math, intra-state vs inter-state GST splits, working JS/PHP code, and a free edge API & WooCommerce plugin.","datePublished":"2026-12-16T10:00:03Z","author":{"@type":"Organization","name":"ST2","url":"https://swarajt2.github.io/"},"mainEntityOfPage":"https://swarajt2.github.io/blog/how-indian-gstin-mod-36-checksum-validation-cgst-sgst-igst-splits-actual.html"}</script>
+<style>
+:root{--bg:#07090f;--panel:#0d121c;--panel2:#121927;--line:#1d2638;--text:#e6ecf7;--mute:#93a1ba;--cyan:#22d3ee;--indigo:#818cf8;--emerald:#34d399}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(760px 360px at 15% -5%,rgba(34,211,238,.1),transparent),radial-gradient(640px 340px at 90% 0,rgba(129,140,248,.12),transparent)}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:800;color:#fff;font-size:16px;letter-spacing:-.01em}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.nav a{color:var(--mute)}.nav a:hover{color:#fff;text-decoration:none}
+main{padding:36px 0 64px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.32);color:#c7d2fe}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.lead{color:var(--mute);font-size:17px;margin:0 0 28px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+article h2{font-size:22px;margin:28px 0 10px;color:#fff;letter-spacing:-.01em}
+article h3{font-size:18px;margin:22px 0 8px;color:#fff}
+article p{margin:0 0 14px;color:#d6deee}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:#d6deee}
+article li{margin:5px 0}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:#141c2c;border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:#c7d2fe;word-break:break-word}
+article blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--cyan);background:rgba(34,211,238,.06);border-radius:0 8px 8px 0;color:var(--mute)}
+article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.codewrap{margin:16px 0;background:#04070d;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.codebar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#0b101b;border-bottom:1px solid var(--line);font:600 11.5px ui-monospace,monospace;color:var(--mute);text-transform:uppercase}
+.copy-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:11.5px;cursor:pointer}
+.copy-btn.ok{color:var(--emerald);border-color:var(--emerald)}
+.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dbe4f5}
+.codewrap pre code{background:none;border:0;padding:0;word-break:normal}
+.tbl-wrap{width:100%;overflow-x:auto;margin:16px 0}
+table{width:100%;min-width:460px;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:12px;text-transform:uppercase}
+.cta-box{margin-top:28px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:16px;padding:24px}
+.cta-box h2{margin:0 0 8px;font-size:21px;color:#fff}
+.cta-box p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);color:#fff;background:var(--panel2)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--indigo));color:#04060b;border:0}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.post-grid{display:grid;gap:14px}
+.post-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
+.post-card:hover{border-color:var(--cyan);text-decoration:none}
+.post-card h2{margin:0 0 8px;font-size:20px;color:#fff}
+.post-card p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:600px){article{padding:18px}.btn-row .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://swarajt2.github.io/">⚡ ST2</a>
+  <nav class="nav">
+    <a href="https://swarajt2.github.io/blog/">Blog</a>
+    <a href="https://swarajt2.github.io/micro-apis/">REST APIs</a>
+    <a href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Apify Actors</a>
+    <a href="https://swarajt2.github.io/">All Tools</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="meta"><span>2026-12-16</span><span>·</span><span>ST2 Engineering</span><span class="tag">#india</span><span class="tag">#webdev</span><span class="tag">#javascript</span><span class="tag">#woocommerce</span></div>
+  <h1>How Indian GSTIN Mod-36 Checksum Validation &amp; CGST/SGST/IGST Splits Actually Work (JS + PHP Guide)</h1>
+  <p class="lead">Stop validating Indian GSTINs with regex alone. Complete walkthrough of the official Mod-36 checksum math, intra-state vs inter-state GST splits, working JS/PHP code, and a free edge API &amp; WooCommerce plugin.</p>
+  <article>
+<p>If you've ever built an invoicing system, SaaS onboarding form, or WooCommerce store in India, you've probably seen developers &quot;validate&quot; a 15-character <strong>GSTIN</strong> with a regex alone.</p>
+<p>A regex catches obvious typos, <strong>but it misses transposed characters and invalid check digits</strong> — which only blow up weeks later when your Chartered Accountant tries to file GSTR-1 on the GST portal.</p>
+<p>Here is how the official <strong>GSTIN Mod-36 checksum</strong> and <strong>CGST/SGST vs IGST</strong> tax logic actually work, with working code you can drop into your app today.</p>
+<hr />
+<h2>Anatomy of a 15-Character Indian GSTIN</h2>
+<p>Take <code>27AAPFU0939F1ZV</code>:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Positions</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td>1–2</td><td><code>27</code></td><td>Official GST State/UT code (<code>27</code> = Maharashtra, <code>29</code> = Karnataka, <code>07</code> = Delhi, etc.)</td></tr><tr><td>3–12</td><td><code>AAPFU0939F</code></td><td>Embedded 10-character <strong>PAN</strong> (4th char <code>F</code> = Partnership/LLP, <code>C</code> = Company, <code>P</code> = Individual)</td></tr><tr><td>13</td><td><code>1</code></td><td>Entity registration count within that state</td></tr><tr><td>14</td><td><code>Z</code></td><td>Default character (<code>Z</code>)</td></tr><tr><td>15</td><td><code>V</code></td><td><strong>Mod-36 check digit</strong> computed from characters 1–14</td></tr></tbody></table></div>
+<hr />
+<h2>Official Mod-36 Checksum Algorithm (JavaScript)</h2>
+<p>Each character in positions 1–14 maps to <code>0–35</code> (<code>0-9</code>, <code>A-Z</code>), alternates multiplying by factor <code>1</code> and <code>2</code>, sums <code>Math.floor(product / 36) + (product % 36)</code>, and derives the check digit as <code>(36 - (sum % 36)) % 36</code>:</p>
+<div class="codewrap"><div class="codebar"><span>javascript</span><button type="button" class="copy-btn">Copy</button></div><pre><code>const CHARSET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+export function isValidGstin(raw) {
+  const gstin = String(raw || '').trim().toUpperCase();
+  if (!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstin)) return false;
+
+  let factor = 1;
+  let sum = 0;
+  for (let i = 0; i &lt; 14; i++) {
+    const cp = CHARSET.indexOf(gstin[i]);
+    if (cp === -1) return false;
+    const addend = factor * cp;
+    factor = factor === 2 ? 1 : 2;
+    sum += Math.floor(addend / 36) + (addend % 36);
+  }
+  const expected = CHARSET[(36 - (sum % 36)) % 36];
+  return expected === gstin[14];
+}</code></pre></div>
+<hr />
+<h2>Intra-State (CGST + SGST) vs Inter-State (IGST) Rounding</h2>
+<p>When generating an invoice:</p>
+<ul><li><strong>Same State</strong> (Seller State == Place of Supply): split total GST evenly into <strong>CGST (50%) + SGST (50%)</strong>. Always compute <code>sgst = round2(totalTax - cgst)</code> rather than rounding both halves independently so you never drift by ₹0.01!</li><li><strong>Different State</strong>: apply <strong>100% IGST</strong>.</li><li><strong>Tax-Inclusive Reverse Math</strong>: <code>taxable = round2(total / (1 + rate / 100))</code>, <code>totalTax = round2(total - taxable)</code>.</li></ul>
+<hr />
+<h2>Free Ready-Made Tools If You Don't Want to Maintain This Yourself</h2>
+<ol><li><strong>Edge REST API (<code>IndiaBiz</code>)</strong> — Covers GSTIN Mod-36 validation, PAN entity decoding, exact CGST/SGST/IGST splits, live RBI IFSC branch lookup, and NPCI <code>upi://pay</code> link generation in &lt;50ms (free 100 req/month tier):</li></ol>
+<p>   <a href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility" target="_blank" rel="noopener noreferrer">https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility</a></p>
+<ol><li><strong>Free WooCommerce Plugin (<code>GSTSnap</code>)</strong> — If you run an Indian WooCommerce store (HPOS compatible), adds Mod-36 checkout GSTIN validation, product HSN/SAC codes, automatic CGST/SGST/IGST breakdowns, printable GST Tax Invoices, and optional monthly GSTR-1 CSV exports:</li></ol>
+<p>   <a href="https://swarajt2.github.io/gstsnap/" target="_blank" rel="noopener noreferrer">https://swarajt2.github.io/gstsnap/</a></p>
+<p>Hope this saves someone from fighting broken GST regexes right before the 11th of the month!</p>
+  </article>
+  <section class="cta-box">
+    <h2>Skip the boilerplate — run ST2 tools in production</h2>
+    <p>Explore our live zero-browser Apify Store Actors (Pay-Per-Event), RapidAPI edge endpoints (free 100 req/mo tier), and local-first developer tools.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Browse ST2 Apify Actors →</a>
+      <a class="btn" href="https://swarajt2.github.io/micro-apis/">REST API Docs (RapidAPI)</a>
+      <a class="btn" href="https://swarajt2.github.io/">All ST2 Products</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">&copy; 2026 ST2 · <a href="https://swarajt2.github.io/blog/">All Articles</a> · <a href="https://swarajt2.github.io/blog/rss.xml">RSS Feed</a> · <a href="https://github.com/swarajt2">GitHub</a></div></footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var code=b.closest('.codewrap').querySelector('pre').textContent;
+    navigator.clipboard.writeText(code).then(function(){
+      b.textContent='Copied ✓';b.classList.add('ok');
+      setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
