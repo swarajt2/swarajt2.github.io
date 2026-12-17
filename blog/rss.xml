@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>ST2 Engineering Blog</title>
+  <link>https://swarajt2.github.io/blog/</link>
+  <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
+  <item>
+    <title>5 Fast Zero-Browser Apify Actors for AI RAG, B2B Lead Enrichment &amp; SEO Audits</title>
+    <link>https://swarajt2.github.io/blog/5-fast-zero-browser-apify-actors-for-ai-rag-b2b-lead-enrichment-seo-audi.html</link>
+    <guid>https://swarajt2.github.io/blog/5-fast-zero-browser-apify-actors-for-ai-rag-b2b-lead-enrichment-seo-audi.html</guid>
+    <pubDate>Thu, 17 Dec 2026 02:46:47 GMT</pubDate>
+    <description>How zero-browser Node.js Apify Actors cut compute costs for LLM Markdown crawling, B2B email/tech enrichment, bulk SEO audits, and India GSTIN validation.</description>
+  </item>
+  <item>
+    <title>How Indian GSTIN Mod-36 Checksum Validation &amp; CGST/SGST/IGST Splits Actually Work (JS + PHP Guide)</title>
+    <link>https://swarajt2.github.io/blog/how-indian-gstin-mod-36-checksum-validation-cgst-sgst-igst-splits-actual.html</link>
+    <guid>https://swarajt2.github.io/blog/how-indian-gstin-mod-36-checksum-validation-cgst-sgst-igst-splits-actual.html</guid>
+    <pubDate>Wed, 16 Dec 2026 10:00:03 GMT</pubDate>
+    <description>Stop validating Indian GSTINs with regex alone. Complete walkthrough of the official Mod-36 checksum math, intra-state vs inter-state GST splits, working JS/PHP code, and a free edge API &amp; WooCommerce plugin.</description>
+  </item>
+  <item>
+    <title>Cut LLM Token Costs by 80%: Convert Any Webpage to Clean Markdown + Audit llms.txt in Node.js &amp; n8n</title>
+    <link>https://swarajt2.github.io/blog/cut-llm-token-costs-by-80-convert-any-webpage-to-clean-markdown-audit-ll.html</link>
+    <guid>https://swarajt2.github.io/blog/cut-llm-token-costs-by-80-convert-any-webpage-to-clean-markdown-audit-ll.html</guid>
+    <pubDate>Wed, 16 Dec 2026 03:22:55 GMT</pubDate>
+    <description>Why raw HTML destroys RAG accuracy and token budgets, how to safely strip boilerplate with SSRF guards at the edge, and ready-to-import n8n &amp; Python code.</description>
+  </item>
+</channel></rss>
