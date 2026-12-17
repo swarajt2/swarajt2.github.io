@@ -6,6 +6,7 @@
 <title>How Indian GSTIN Mod-36 Checksum Validation &amp; CGST/SGST/IGST Splits Actually Work (JS + PHP Guide) | ST2 Engineering Blog</title>
 <meta name="description" content="Stop validating Indian GSTINs with regex alone. Complete walkthrough of the official Mod-36 checksum math, intra-state vs inter-state GST splits, working JS/PHP code, and a free edge API &amp; WooCommerce plugin." />
 <link rel="canonical" href="https://swarajt2.github.io/blog/how-indian-gstin-mod-36-checksum-validation-cgst-sgst-igst-splits-actual.html" />
+<link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="How Indian GSTIN Mod-36 Checksum Validation &amp; CGST/SGST/IGST Splits Actually Work (JS + PHP Guide)" />
 <meta property="og:description" content="Stop validating Indian GSTINs with regex alone. Complete walkthrough of the official Mod-36 checksum math, intra-state vs inter-state GST splits, working JS/PHP code, and a free edge API &amp; WooCommerce plugin." />
@@ -21,7 +22,8 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
 header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-weight:800;color:#fff;font-size:16px;letter-spacing:-.01em}
+.brand{font-weight:800;color:#fff;font-size:16px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block}
 .nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .nav a{color:var(--mute)}.nav a:hover{color:#fff;text-decoration:none}
 main{padding:36px 0 64px}
@@ -66,7 +68,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="https://swarajt2.github.io/">⚡ ST2</a>
+  <a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2" width="26" height="26" />ST2</a>
   <nav class="nav">
     <a href="https://swarajt2.github.io/blog/">Blog</a>
     <a href="https://swarajt2.github.io/micro-apis/">REST APIs</a>
