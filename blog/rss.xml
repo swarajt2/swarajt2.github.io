@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Why Regex Email Validation Fails in Production: Catch Disposable Domains, Typos &amp; Missing DMARC at the Edge</title>
+    <link>https://swarajt2.github.io/blog/why-regex-email-validation-fails-in-production-catch-disposable-domains-.html</link>
+    <guid>https://swarajt2.github.io/blog/why-regex-email-validation-fails-in-production-catch-disposable-domains-.html</guid>
+    <pubDate>Thu, 17 Dec 2026 10:00:01 GMT</pubDate>
+    <description>How to stop fake free-trial signups and cold-email bounces using Cloudflare DNS-over-HTTPS MX/SPF/DMARC lookups, typo detection, and batch edge verification.</description>
+  </item>
+  <item>
     <title>5 Fast Zero-Browser Apify Actors for AI RAG, B2B Lead Enrichment &amp; SEO Audits</title>
     <link>https://swarajt2.github.io/blog/5-fast-zero-browser-apify-actors-for-ai-rag-b2b-lead-enrichment-seo-audi.html</link>
     <guid>https://swarajt2.github.io/blog/5-fast-zero-browser-apify-actors-for-ai-rag-b2b-lead-enrichment-seo-audi.html</guid>
