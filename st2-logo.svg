@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1222"/>
+      <stop offset="100%" stop-color="#060913"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="340" y1="160" x2="440" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="52%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="472" height="472" rx="116" fill="url(#bg)" stroke="url(#ring)" stroke-width="14"/>
+  <rect x="44" y="44" width="424" height="424" rx="94" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <!-- S -->
+  <path d="M174 186H118C99 186 84 200 84 218C84 236 99 250 118 250H150C170 250 185 265 185 285C185 305 170 320 150 320H88"
+        stroke="#f8fafc" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- T -->
+  <path d="M214 186H312M263 186V320"
+        stroke="#f8fafc" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Superscript 2 -->
+  <path d="M352 204C352 184 368 170 388 170C408 170 424 184 424 202C424 218 413 229 392 244L352 272H426"
+        stroke="url(#mark)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Emerald precision dot -->
+  <circle cx="410" cy="312" r="14" fill="#34d399"/>
+</svg>
