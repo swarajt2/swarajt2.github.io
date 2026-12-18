@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shipping st2-mcp-server: Zero-Dependency MCP Server for LLM Markdown, SEO Audits &amp; Email Hygiene | ST2 Engineering Blog</title>
+<meta name="description" content="Meet st2-mcp-server: a zero-dependency Node.js stdio MCP server (npx -y st2-mcp-server) exposing 15 tools across 5 Apify Actors and 3 RapidAPI Edge Workers." />
+<link rel="canonical" href="https://swarajt2.github.io/blog/shipping-st2-mcp-server-zero-dependency-mcp-server-for-llm-markdown-seo-.html" />
+<link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Shipping st2-mcp-server: Zero-Dependency MCP Server for LLM Markdown, SEO Audits &amp; Email Hygiene" />
+<meta property="og:description" content="Meet st2-mcp-server: a zero-dependency Node.js stdio MCP server (npx -y st2-mcp-server) exposing 15 tools across 5 Apify Actors and 3 RapidAPI Edge Workers." />
+<meta property="og:url" content="https://swarajt2.github.io/blog/shipping-st2-mcp-server-zero-dependency-mcp-server-for-llm-markdown-seo-.html" />
+<meta property="og:site_name" content="ST2" />
+<link rel="alternate" type="application/rss+xml" title="ST2 Engineering Blog RSS" href="https://swarajt2.github.io/blog/rss.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Shipping st2-mcp-server: Zero-Dependency MCP Server for LLM Markdown, SEO Audits & Email Hygiene","description":"Meet st2-mcp-server: a zero-dependency Node.js stdio MCP server (npx -y st2-mcp-server) exposing 15 tools across 5 Apify Actors and 3 RapidAPI Edge Workers.","datePublished":"2026-12-18T10:00:01.848Z","author":{"@type":"Organization","name":"ST2","url":"https://swarajt2.github.io/"},"mainEntityOfPage":"https://swarajt2.github.io/blog/shipping-st2-mcp-server-zero-dependency-mcp-server-for-llm-markdown-seo-.html"}</script>
+<style>
+:root{--bg:#07090f;--panel:#0d121c;--panel2:#121927;--line:#1d2638;--text:#e6ecf7;--mute:#93a1ba;--cyan:#22d3ee;--indigo:#818cf8;--emerald:#34d399}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(760px 360px at 15% -5%,rgba(34,211,238,.1),transparent),radial-gradient(640px 340px at 90% 0,rgba(129,140,248,.12),transparent)}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:800;color:#fff;font-size:16px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.nav a{color:var(--mute)}.nav a:hover{color:#fff;text-decoration:none}
+main{padding:36px 0 64px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.32);color:#c7d2fe}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.lead{color:var(--mute);font-size:17px;margin:0 0 28px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+article h2{font-size:22px;margin:28px 0 10px;color:#fff;letter-spacing:-.01em}
+article h3{font-size:18px;margin:22px 0 8px;color:#fff}
+article p{margin:0 0 14px;color:#d6deee}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:#d6deee}
+article li{margin:5px 0}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:#141c2c;border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:#c7d2fe;word-break:break-word}
+article blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--cyan);background:rgba(34,211,238,.06);border-radius:0 8px 8px 0;color:var(--mute)}
+article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.codewrap{margin:16px 0;background:#04070d;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.codebar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#0b101b;border-bottom:1px solid var(--line);font:600 11.5px ui-monospace,monospace;color:var(--mute);text-transform:uppercase}
+.copy-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:11.5px;cursor:pointer}
+.copy-btn.ok{color:var(--emerald);border-color:var(--emerald)}
+.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dbe4f5}
+.codewrap pre code{background:none;border:0;padding:0;word-break:normal}
+.tbl-wrap{width:100%;overflow-x:auto;margin:16px 0}
+table{width:100%;min-width:460px;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:12px;text-transform:uppercase}
+.cta-box{margin-top:28px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:16px;padding:24px}
+.cta-box h2{margin:0 0 8px;font-size:21px;color:#fff}
+.cta-box p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);color:#fff;background:var(--panel2)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--indigo));color:#04060b;border:0}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.post-grid{display:grid;gap:14px}
+.post-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
+.post-card:hover{border-color:var(--cyan);text-decoration:none}
+.post-card h2{margin:0 0 8px;font-size:20px;color:#fff}
+.post-card p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:600px){article{padding:18px}.btn-row .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2" width="26" height="26" />ST2</a>
+  <nav class="nav">
+    <a href="https://swarajt2.github.io/blog/">Blog</a>
+    <a href="https://swarajt2.github.io/micro-apis/">REST APIs</a>
+    <a href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Apify Actors</a>
+    <a href="https://swarajt2.github.io/">All Tools</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="meta"><span>2026-12-18</span><span>·</span><span>ST2 Engineering</span><span class="tag">#mcp</span><span class="tag">#ai</span><span class="tag">#nodejs</span><span class="tag">#apify</span></div>
+  <h1>Shipping st2-mcp-server: Zero-Dependency MCP Server for LLM Markdown, SEO Audits &amp; Email Hygiene</h1>
+  <p class="lead">Meet st2-mcp-server: a zero-dependency Node.js stdio MCP server (npx -y st2-mcp-server) exposing 15 tools across 5 Apify Actors and 3 RapidAPI Edge Workers.</p>
+  <article>
+<p>We are releasing <code>st2-mcp-server</code>, a Model Context Protocol (MCP) server that bridges AI coding assistants and agents directly to production data extraction, email verification, Indian compliance validation, and bulk Apify web actors. Available now as <a href="https://www.npmjs.com/package/st2-mcp-server" target="_blank" rel="noopener noreferrer">st2-mcp-server on npm</a> and registered officially as <code>io.github.swarajt2/st2-mcp-server</code> in the <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">Official MCP Registry</a>, the package requires zero external runtime dependencies by leveraging Node.js built-in <code>node:readline</code> and <code>fetch</code>.</p>
+<h2>Architecture &amp; Transport</h2>
+<p>The server operates exclusively over standard input/output using a strict JSON-RPC 2.0 protocol over <code>stdio</code>. Requiring Node.js <code>&gt;= 18</code>, it avoids the overhead of managing local HTTP servers, sockets, or persistent daemon ports. This keeps resource utilization minimal and ensures clean lifecycle management tied directly to the host client process (such as Claude Desktop, Cursor, or VS Code).</p>
+<p>You can run or inspect the package instantly using <code>npx</code>:</p>
+<div class="codewrap"><div class="codebar"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>npx -y st2-mcp-server</code></pre></div>
+<p>Alternatively, you can target the repository directly via GitHub:</p>
+<div class="codewrap"><div class="codebar"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>npx -y github:swarajt2/st2-mcp-server</code></pre></div>
+<h2>Dual Execution Tiers (15 Tools Total)</h2>
+<p><code>st2-mcp-server</code> surfaces 15 production-ready tools split across two execution tiers, requiring authentication via environment variables (<code>APIFY_TOKEN</code> and <code>RAPIDAPI_KEY</code>).</p>
+<h3>Tier 1: Bulk Apify Actors</h3>
+<p>Powered by <code>APIFY_TOKEN</code>, these tools invoke synchronous Apify runs (<code>run-sync-get-dataset-items</code>) to process heavy web extraction and bulk validation jobs:</p>
+<ul><li><code>apify_website_to_llm_markdown</code> (<code>swarajt2/st2-website-to-llm-markdown</code>)</li><li><code>apify_email_domain_enricher</code> (<code>swarajt2/swarajt2-email-domain-enricher</code>)</li><li><code>apify_website_contact_tech_enricher</code> (<code>swarajt2/swarajt2-website-contact-tech-enricher</code>)</li><li><code>apify_indiabiz_bulk_validator</code> (<code>swarajt2/swarajt2-indiabiz-bulk-validator</code>)</li><li><code>apify_bulk_seo_auditor</code> (<code>swarajt2/swarajt2-bulk-seo-meta-schema-auditor</code>)</li></ul>
+<h3>Tier 2: Real-time RapidAPI Edge Workers</h3>
+<p>Powered by <code>RAPIDAPI_KEY</code>, these endpoints (documented further at <a href="https://swarajt2.github.io/micro-apis/" target="_blank" rel="noopener noreferrer">Micro APIs</a>) deliver low-latency operations:</p>
+<ul><li><code>cleanmd_extract</code> (<code>POST /v1/extract</code>: <code>url</code>, <code>includeLinks</code>, <code>maxChars</code>)</li><li><code>cleanmd_ai_readiness</code> (<code>GET /v1/ai-readiness</code>: <code>url</code>)</li><li><code>mailguard_verify_email</code> (<code>GET /v1/verify</code>: <code>email</code>)</li><li><code>mailguard_verify_batch</code> (<code>POST /v1/verify-batch</code>: <code>emails</code>, up to 50)</li><li><code>mailguard_domain_health</code> (<code>GET /v1/domain-health</code>: <code>domain</code>)</li><li><code>indiabiz_validate_gstin</code> (<code>GET /v1/gstin</code>: <code>gstin</code>)</li><li><code>indiabiz_validate_pan</code> (<code>GET /v1/pan</code>: <code>pan</code>)</li><li><code>indiabiz_lookup_ifsc</code> (<code>GET /v1/ifsc</code>: <code>code</code>)</li><li><code>indiabiz_gst_calc</code> (<code>GET /v1/gst-calc</code>: <code>amount</code>, <code>rate</code>, <code>from_state</code>, <code>to_state</code>, <code>inclusive</code>)</li><li><code>indiabiz_upi_uri</code> (<code>GET /v1/upi-uri</code>: <code>pa</code>, <code>pn</code>, <code>am</code>, <code>tn</code>)</li></ul>
+<p>Author profiles and underlying actor source details are maintained on <a href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Apify Swarajt2</a>.</p>
+<h2>Client Configuration</h2>
+<p>To integrate the server into your MCP-compatible environment, configure your client settings with the appropriate environment variables.</p>
+<h3>Claude Desktop &amp; Cursor</h3>
+<p>Add the following block to your client configuration file:</p>
+<div class="codewrap"><div class="codebar"><span>json</span><button type="button" class="copy-btn">Copy</button></div><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;st2-tools&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;st2-mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;your_apify_token_here&quot;,
+        &quot;RAPIDAPI_KEY&quot;: &quot;your_rapidapi_key_here&quot;
+      }
+    }
+  }
+}</code></pre></div>
+<h3>VS Code</h3>
+<p>Add the following block to your VS Code MCP settings:</p>
+<div class="codewrap"><div class="codebar"><span>json</span><button type="button" class="copy-btn">Copy</button></div><pre><code>{
+  &quot;servers&quot;: {
+    &quot;st2-tools&quot;: {
+      &quot;type&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;st2-mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;${input:apify_token}&quot;,
+        &quot;RAPIDAPI_KEY&quot;: &quot;${input:rapidapi_key}&quot;
+      }
+    }
+  }
+}</code></pre></div>
+<h2>Stdio JSON-RPC Smoke Test</h2>
+<p>Because the server communicates over <code>stdio</code>, you can manually verify handshake functionality and tool registration by piping JSON-RPC payloads into the process:</p>
+<div class="codewrap"><div class="codebar"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>node -e '
+const { spawn } = require(&quot;child_process&quot;);
+const cp = spawn(&quot;npx&quot;, [&quot;-y&quot;, &quot;st2-mcp-server&quot;], {
+  env: { ...process.env, APIFY_TOKEN: &quot;dummy&quot;, RAPIDAPI_KEY: &quot;dummy&quot; }
+});
+
+cp.stdout.on(&quot;data&quot;, (data) =&gt; {
+  console.log(&quot;OUT:&quot;, data.toString());
+  process.exit(0);
+});
+
+cp.stdin.write(JSON.stringify({
+  jsonrpc: &quot;2.0&quot;,
+  id: 1,
+  method: &quot;initialize&quot;,
+  params: {
+    protocolVersion: &quot;2024-11-05&quot;,
+    capabilities: {},
+    clientInfo: { name: &quot;smoke-test&quot;, version: &quot;1.0.0&quot; }
+  }
+}) + &quot;\n&quot;);
+'</code></pre></div>
+<p>To list all available tools programmatically, send the <code>tools/list</code> request immediately after the initialization response:</p>
+<div class="codewrap"><div class="codebar"><span>json</span><button type="button" class="copy-btn">Copy</button></div><pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 2,
+  &quot;method&quot;: &quot;tools/list&quot;,
+  &quot;params&quot;: {}
+}</code></pre></div>
+<h2>Practical Agent Workflows</h2>
+<p>By combining edge workers and bulk actors, LLM agents can perform multi-step web diagnostics and scaling tasks in a single turn.</p>
+<h3>Workflow A: Single-Site Audit &amp; Health Check</h3>
+<p>An agent can assess a target web property's AI compatibility, pull clean markdown text, and verify infrastructure security via Mailguard:</p>
+<ol><li>Call <code>cleanmd_ai_readiness</code> with <code>url: &quot;https://example.com&quot;</code> to check if robots.txt and sitemaps are optimized for LLM scrapers.</li><li>Call <code>cleanmd_extract</code> with <code>url: &quot;https://example.com&quot;</code>, <code>includeLinks: true</code>, and <code>maxChars: 5000</code> to fetch core documentation.</li><li>Call <code>mailguard_domain_health</code> with <code>domain: &quot;example.com&quot;</code> to validate MX, SPF, and DMARC posture.</li></ol>
+<h3>Workflow B: Scaling to Bulk SEO Audits</h3>
+<p>When an agent needs to evaluate hundreds of links rather than a single endpoint, it shifts seamlessly from the RapidAPI edge tier to the Apify actor tier. To audit 500 URLs simultaneously, the agent invokes:</p>
+<ul><li><code>apify_bulk_seo_auditor</code> with the array of 500 target URLs, leveraging the underlying <code>swarajt2/st2-bulk-seo-meta-schema-auditor</code> actor to return aggregated metadata, meta descriptions, and schema validation errors back to the context window.</li></ul>
+<h2>Resources &amp; Source</h2>
+<ul><li><strong>NPM Package</strong>: <a href="https://www.npmjs.com/package/st2-mcp-server" target="_blank" rel="noopener noreferrer">st2-mcp-server</a></li><li><strong>Source Code</strong>: <a href="https://github.com/swarajt2/st2-mcp-server" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li><li><strong>API Documentation</strong>: <a href="https://swarajt2.github.io/micro-apis/" target="_blank" rel="noopener noreferrer">Micro APIs Portal</a></li></ul>
+  </article>
+  <section class="cta-box">
+    <h2>Skip the boilerplate — run ST2 tools in production</h2>
+    <p>Explore our live zero-browser Apify Store Actors (Pay-Per-Event), RapidAPI edge endpoints (free 100 req/mo tier), and local-first developer tools.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Browse ST2 Apify Actors →</a>
+      <a class="btn" href="https://swarajt2.github.io/micro-apis/">REST API Docs (RapidAPI)</a>
+      <a class="btn" href="https://swarajt2.github.io/">All ST2 Products</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">&copy; 2026 ST2 · <a href="https://swarajt2.github.io/blog/">All Articles</a> · <a href="https://swarajt2.github.io/blog/rss.xml">RSS Feed</a> · <a href="https://github.com/swarajt2">GitHub</a></div></footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var code=b.closest('.codewrap').querySelector('pre').textContent;
+    navigator.clipboard.writeText(code).then(function(){
+      b.textContent='Copied ✓';b.classList.add('ok');
+      setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
