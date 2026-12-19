@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bulk Indian GSTIN, PAN &amp; RBI IFSC Validation via API, Apify Actor &amp; Node CLI | ST2</title>
+  <meta name="description" content="Automate Indian B2B vendor onboarding with official Mod-36 GSTIN checksum validation, PAN entity decoding, and live RBI IFSC bank branch lookups." />
+  <link rel="canonical" href="https://swarajt2.github.io/solutions/indian-gstin-pan-ifsc-bulk-validation-api-cli.html" />
+  <link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg" />
+  <meta property="og:title" content="Bulk Indian GSTIN, PAN &amp; RBI IFSC Validation via API, Apify Actor &amp; Node CLI | ST2" />
+  <meta property="og:description" content="Automate Indian B2B vendor onboarding with official Mod-36 GSTIN checksum validation, PAN entity decoding, and live RBI IFSC bank branch lookups." />
+  <meta property="og:url" content="https://swarajt2.github.io/solutions/indian-gstin-pan-ifsc-bulk-validation-api-cli.html" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Bulk Indian GSTIN, PAN & RBI IFSC Validation via API, Apify Actor & Node CLI","description":"Automate Indian B2B vendor onboarding with official Mod-36 GSTIN checksum validation, PAN entity decoding, and live RBI IFSC bank branch lookups.","url":"https://swarajt2.github.io/solutions/indian-gstin-pan-ifsc-bulk-validation-api-cli.html","author":{"@type":"Organization","name":"ST2"}}</script>
+  <style>
+    :root{--bg:#070b14;--panel:#0e1526;--line:#1e293b;--text:#e2e8f0;--mute:#94a3b8;--cyan:#22d3ee;--emerald:#34d399;--indigo:#818cf8}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;font-size:18px}
+    .brand img{width:30px;height:30px;border-radius:7px}
+    .nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.35);margin-bottom:12px}
+    h1{font-size:clamp(26px,4.5vw,38px);line-height:1.2;margin:0 0 12px;color:#fff}
+    .sub{color:var(--mute);font-size:17px;margin:0 0 22px}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}
+    .btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:600;font-size:14px}
+    .btn.primary{background:linear-gradient(135deg,#06b6d4,#6366f1);border-color:transparent}
+    .btn:hover{text-decoration:none;opacity:.92}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+    h2{font-size:21px;color:#fff;margin:26px 0 10px}
+    h3{font-size:17px;color:#fff;margin:18px 0 8px}
+    pre{background:#04070f;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#a5f3fc}
+    input{width:100%;max-width:340px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#04070f;color:#fff;font-size:15px}
+    .ok{color:var(--emerald);font-weight:600}.err{color:#f87171;font-weight:600}
+    footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2"/>ST2</a>
+      <div class="nav-links">
+        <a href="https://swarajt2.github.io/">Studio Hub</a>
+        <a href="https://swarajt2.github.io/blog/">Blog</a>
+        <a href="https://swarajt2.github.io/micro-apis/">Micro-APIs</a>
+        <a href="https://apify.com/swarajt2" target="_blank" rel="noopener">Apify Actors</a>
+      </div>
+    </nav>
+    <span class="pill">LIVE API · APIFY ACTOR · NPM CLI</span>
+    <h1>Automate Indian GSTIN, PAN &amp; IFSC Compliance Checks in Seconds</h1>
+    <p class="sub">Validate single records in real time on RapidAPI, run 10,000-row batches on Apify, or verify offline via npx st2-dev-cli.</p>
+    <div class="cta-row"><a class="btn primary" href="https://apify.com/swarajt2/st2-indiabiz-bulk-validator" target="_blank" rel="noopener">Bulk Validator on Apify ($0.002/record)</a>
+<a class="btn " href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility" target="_blank" rel="noopener">IndiaBiz REST API (RapidAPI)</a>
+<a class="btn " href="https://www.npmjs.com/package/st2-dev-cli" target="_blank" rel="noopener">Install CLI (npx st2-dev-cli)</a></div>
+    <div class="card">
+  <h2>Why it matters</h2>
+  <p>Indian B2B platforms must validate tax IDs, PAN classifications, and bank routing in real‑time to avoid compliance penalties and payment failures. Manual checks are error‑prone and slow, especially when onboarding large supplier lists.</p>
+  <ul>
+    <li><strong>GSTIN checksum (Mod‑36)</strong>: Guarantees the 15‑digit GSTIN is mathematically valid before a transaction is accepted.</li>
+    <li><strong>PAN 4th‑character</strong>: Encodes entity type (e.g., “P” = individual, “C” = company, “H” = HUF), enabling automated KYC routing.</li>
+    <li><strong>RBI IFSC lookup</strong>: Live verification of bank branch codes prevents mis‑directed funds.</li>
+    <li><strong>IndiaBiz API suite</strong>: Provides a single endpoint for bulk validation, reducing network overhead and code duplication.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Quickstart – copy‑paste workflow</h2>
+  <h3>1. Install the CLI (one‑time)</h3>
+  <pre><code>npm i -g st2-dev-cli</code></pre>
+  <h3>2. Validate a single GSTIN</h3>
+  <pre><code>npx st2-dev-cli gstin 27AAEPM1234F1Z5</code></pre>
+  <p>Output includes checksum status, PAN extraction, and IFSC validation if a bank code is present.</p>
+  <h3>3. Bulk validation with the API</h3>
+  <pre><code>curl -X POST https://api.indianbiz.io/v1/validate \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "records": [
+      {"gstin":"27AAEPM1234F1Z5"},
+      {"gstin":"07AAACB5678L1Z2"},
+      {"ifsc":"SBIN0005900"}
+    ]
+  }'</code></pre>
+  <p>Response returns <code>checksumValid</code>, <code>panEntity</code> (derived from the 4th PAN character), and <code>ifscStatus</code>.</p>
+  <h3>4. Bulk file validation (st2‑indiabiz‑bulk-validator)</h3>
+  <pre><code>st2-indiabiz-bulk-validator --input suppliers.csv --output results.json</code></pre>
+  <p>The CSV must contain a <code>gstin</code> column; optional <code>ifsc</code> column is also processed.</p>
+</div>
+
+<div class="card">
+  <h2>Mini FAQ</h2>
+  <ul>
+    <li><strong>What is the Mod‑36 algorithm?</strong> Multiply each of the first 14 GSTIN characters by a weight (2‑9 cyclic), sum the products, take the remainder modulo 36, and map the result to the checksum character (0‑9, A‑Z).</li>
+    <li><strong>How does the PAN 4th character map to entity type?</strong> P=Individual, C=Company, H=HUF, F=Firm, A=Association, T=Trust, B=Body of Individuals, G=Government, J=Artificial Juridical Person, L=Local Authority, etc.</li>
+    <li><strong>Is the IFSC lookup truly live?</strong> Yes. The IndiaBiz endpoint queries RBI’s public IFSC directory on each request, guaranteeing up‑to‑date branch status.</li>
+  </ul>
+</div>
+    <footer>
+      <span>© 2026 ST2 — Independent Engineering Studio</span>
+      <span><a href="https://swarajt2.github.io/">All Tools</a> · <a href="https://github.com/swarajt2">GitHub</a> · <a href="https://www.npmjs.com/package/st2-mcp-server">npm MCP</a></span>
+    </footer>
+  </div>
+</body>
+</html>
