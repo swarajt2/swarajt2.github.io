@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Shipping Two Local-First MV3 Extensions to Edge &amp; Firefox with Offline ECDSA P-256 Licensing</title>
+    <link>https://swarajt2.github.io/blog/shipping-two-local-first-mv3-extensions-to-edge-firefox-with-offline-ecd.html</link>
+    <guid>https://swarajt2.github.io/blog/shipping-two-local-first-mv3-extensions-to-edge-firefox-with-offline-ecd.html</guid>
+    <pubDate>Sat, 19 Dec 2026 10:00:01 GMT</pubDate>
+    <description>PromptDock and TableSnap are live on Edge and Firefox. How a local-first MV3 design and offline ECDSA P-256 license verification removed the need for a backend.</description>
+  </item>
+  <item>
     <title>Shipping st2-mcp-server: Zero-Dependency MCP Server for LLM Markdown, SEO Audits &amp; Email Hygiene</title>
     <link>https://swarajt2.github.io/blog/shipping-st2-mcp-server-zero-dependency-mcp-server-for-llm-markdown-seo-.html</link>
     <guid>https://swarajt2.github.io/blog/shipping-st2-mcp-server-zero-dependency-mcp-server-for-llm-markdown-seo-.html</guid>
