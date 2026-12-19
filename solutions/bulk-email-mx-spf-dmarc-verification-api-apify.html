@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bulk Email &amp; Domain MX, SPF, DMARC Deliverability Verifier (API, Apify &amp; CLI) | ST2</title>
+  <meta name="description" content="Catch disposable signups, typo domains (gmial.com), role addresses, and missing SPF/DMARC records before your cold outreach or SaaS onboarding bounces." />
+  <link rel="canonical" href="https://swarajt2.github.io/solutions/bulk-email-mx-spf-dmarc-verification-api-apify.html" />
+  <link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg" />
+  <meta property="og:title" content="Bulk Email &amp; Domain MX, SPF, DMARC Deliverability Verifier (API, Apify &amp; CLI) | ST2" />
+  <meta property="og:description" content="Catch disposable signups, typo domains (gmial.com), role addresses, and missing SPF/DMARC records before your cold outreach or SaaS onboarding bounces." />
+  <meta property="og:url" content="https://swarajt2.github.io/solutions/bulk-email-mx-spf-dmarc-verification-api-apify.html" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Bulk Email & Domain MX, SPF, DMARC Deliverability Verifier (API, Apify & CLI)","description":"Catch disposable signups, typo domains (gmial.com), role addresses, and missing SPF/DMARC records before your cold outreach or SaaS onboarding bounces.","url":"https://swarajt2.github.io/solutions/bulk-email-mx-spf-dmarc-verification-api-apify.html","author":{"@type":"Organization","name":"ST2"}}</script>
+  <style>
+    :root{--bg:#070b14;--panel:#0e1526;--line:#1e293b;--text:#e2e8f0;--mute:#94a3b8;--cyan:#22d3ee;--emerald:#34d399;--indigo:#818cf8}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;font-size:18px}
+    .brand img{width:30px;height:30px;border-radius:7px}
+    .nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.35);margin-bottom:12px}
+    h1{font-size:clamp(26px,4.5vw,38px);line-height:1.2;margin:0 0 12px;color:#fff}
+    .sub{color:var(--mute);font-size:17px;margin:0 0 22px}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}
+    .btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:600;font-size:14px}
+    .btn.primary{background:linear-gradient(135deg,#06b6d4,#6366f1);border-color:transparent}
+    .btn:hover{text-decoration:none;opacity:.92}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+    h2{font-size:21px;color:#fff;margin:26px 0 10px}
+    h3{font-size:17px;color:#fff;margin:18px 0 8px}
+    pre{background:#04070f;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#a5f3fc}
+    input{width:100%;max-width:340px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#04070f;color:#fff;font-size:15px}
+    .ok{color:var(--emerald);font-weight:600}.err{color:#f87171;font-weight:600}
+    footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2"/>ST2</a>
+      <div class="nav-links">
+        <a href="https://swarajt2.github.io/">Studio Hub</a>
+        <a href="https://swarajt2.github.io/blog/">Blog</a>
+        <a href="https://swarajt2.github.io/micro-apis/">Micro-APIs</a>
+        <a href="https://apify.com/swarajt2" target="_blank" rel="noopener">Apify Actors</a>
+      </div>
+    </nav>
+    <span class="pill">LIVE API · APIFY ACTOR · NPM CLI</span>
+    <h1>Verify B2B Emails &amp; Audit MX, SPF, and DMARC Records at Scale</h1>
+    <p class="sub">Go beyond regex checks with live DNS-over-HTTPS MX, SPF, DMARC, mail-provider fingerprinting, and disposable domain detection.</p>
+    <div class="cta-row"><a class="btn primary" href="https://apify.com/swarajt2/st2-email-domain-enricher" target="_blank" rel="noopener">Run Bulk Enricher on Apify ($0.0015/email)</a>
+<a class="btn " href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene" target="_blank" rel="noopener">MailGuard REST API (RapidAPI)</a>
+<a class="btn " href="https://www.npmjs.com/package/st2-dev-cli" target="_blank" rel="noopener">Install CLI (npx st2-dev-cli)</a></div>
+    <div class="card">
+  <h2>Why it matters – the hidden cost of regex‑only validation</h2>
+  <p>Simple regular expressions catch syntactic errors (missing “@”, illegal characters) but they cannot verify that a mailbox actually exists or that the domain is configured to receive mail. In production this leads to:</p>
+  <ul>
+    <li>Hard bounces that damage sender reputation.</li>
+    <li>Lost revenue from undelivered transactional or marketing emails.</li>
+    <li>Increased support tickets when users report “email not received”.</li>
+  </ul>
+  <p>Live DNS checks (MX, SPF, DMARC) performed at registration time eliminate the majority of these bounces by rejecting or flagging addresses that cannot accept mail before they enter your system.</p>
+</div>
+
+<div class="card">
+  <h2>Quickstart – copy‑paste workflow</h2>
+  <p>1. Install the StackStorm development CLI (if not already installed):</p>
+  <pre><code>npm i -g st2-dev-cli</code></pre>
+  <p>2. Register the <code>st2-email-domain-enricher</code> pack (contains the MX/SPF/DMARC actions):</p>
+  <pre><code>st2 pack install st2-email-domain-enricher</code></pre>
+  <p>3. Validate an address with MailGuard (REST) and enrich it with StackStorm:</p>
+  <pre><code>curl -s -X POST https://api.mailguard.io/v1/validate \
+  -H "Authorization: Bearer $MAILGUARD_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com"}' | jq .</code></pre>
+  <p>4. Feed the result into the StackStorm action to run live DNS checks:</p>
+  <pre><code>st2 run email_domain_enricher.check_dns \
+  email="user@example.com" \
+  mx=true spf=true dmarc=true</code></pre>
+  <p>5. Example using Apify to bulk‑process a CSV of addresses:</p>
+  <pre><code>const { Apify } = require('apify');
+
+  Apify.main(async () => {
+      const input = await Apify.getInput(); // expects {csvUrl: "..."}
+      const dataset = await Apify.openDataset('results');
+
+      const response = await Apify.utils.requestAsBrowser({
+          url: `https://api.mailguard.io/v1/bulk-validate?token=${process.env.MAILGUARD_TOKEN}`,
+          method: 'POST',
+          json: { csvUrl: input.csvUrl }
+      });
+
+      await dataset.pushData(response.body);
+  });</code></pre>
+  <p>All three steps can be chained in a CI pipeline or serverless function to guarantee that only deliverable addresses are stored.</p>
+</div>
+
+<div class="card">
+  <h2>Mini FAQ</h2>
+  <h3>What makes regex validation insufficient?</h3>
+  <p>Regex only checks format. It cannot confirm that the domain resolves to MX records or that the sender is authorized (SPF) or protected (DMARC). Those checks are required to avoid hard bounces.</p>
+  <h3>Do MX/SPF/DMARC checks add noticeable latency?</h3>
+  <p>Each DNS lookup typically completes in < 100 ms. When combined in a single StackStorm action the total overhead is < 300 ms, which is acceptable for registration flows and can be cached for repeated domains.</p>
+  <h3>Can I use the same workflow for existing user databases?</h3>
+  <p>Yes. Run the bulk‑validate endpoint (step 5) against a CSV export of your user table, then re‑run <code>email_domain_enricher.check_dns</code> on any addresses that returned “unknown” or “risk”. Update your records based on the <code>deliverable</code> flag returned by MailGuard.</p>
+</div>
+    <footer>
+      <span>© 2026 ST2 — Independent Engineering Studio</span>
+      <span><a href="https://swarajt2.github.io/">All Tools</a> · <a href="https://github.com/swarajt2">GitHub</a> · <a href="https://www.npmjs.com/package/st2-mcp-server">npm MCP</a></span>
+    </footer>
+  </div>
+</body>
+</html>
