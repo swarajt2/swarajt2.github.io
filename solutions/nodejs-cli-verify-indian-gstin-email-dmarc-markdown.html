@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Zero-Dependency Node.js CLI to Validate GSTINs, Email DMARC & Webpage Markdown | ST2</title><meta name="description" content="Use npx st2-dev-cli for instant offline Indian GSTIN Mod-36 checks, email typo detection, and live bulk MX/SPF/DMARC or RAG Markdown extraction."/><link rel="canonical" href="https://swarajt2.github.io/solutions/nodejs-cli-verify-indian-gstin-email-dmarc-markdown.html"/><link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg"/><style>:root{--bg:#070b14;--panel:#0e1526;--line:#1e293b;--text:#e2e8f0;--mute:#94a3b8;--cyan:#22d3ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}a{color:var(--cyan);text-decoration:none}.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;font-size:18px}.brand img{width:30px;height:30px;border-radius:7px}.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.35);margin-bottom:12px}h1{font-size:clamp(26px,4.5vw,38px);line-height:1.2;margin:0 0 12px;color:#fff}.sub{color:var(--mute);font-size:17px;margin:0 0 22px}.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:600;font-size:14px}.btn.primary{background:linear-gradient(135deg,#06b6d4,#6366f1);border-color:transparent}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}h2{font-size:21px;color:#fff;margin:20px 0 10px}pre{background:#04070f;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px}code{font-family:ui-monospace,monospace;color:#a5f3fc}footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}</style></head><body><div class="wrap"><nav><a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2"/>ST2</a><div style="display:flex;gap:14px;font-size:14px"><a href="https://swarajt2.github.io/">Studio Hub</a><a href="https://swarajt2.github.io/blog/">Blog</a><a href="https://swarajt2.github.io/micro-apis/">Micro-APIs</a></div></nav><span class="pill">LIVE ON NPM</span><h1>Zero-Dependency Node.js CLI to Validate GSTINs, Email DMARC & Webpage Markdown</h1><p class="sub">Use npx st2-dev-cli for instant offline Indian GSTIN Mod-36 checks, email typo detection, and live bulk MX/SPF/DMARC or RAG Markdown extraction.</p><div class="cta-row"><a class="btn primary" href="https://www.npmjs.com/package/st2-dev-cli" target="_blank" rel="noopener">Install st2-dev-cli on npm</a>
+<a class="btn " href="https://swarajt2.github.io/micro-apis/" target="_blank" rel="noopener">Explore ST2 Micro-APIs</a></div><div class="card">
+  <h2>Problem & Solution</h2>
+  <p>Ops engineers and CI/CD pipelines need reliable, zero-install CLI tools for three common validation tasks: Indian GSTIN checksum verification (Mod-36 algorithm with CGST/SGST/IGST split logic), email deliverability hygiene checks (SPF/DKIM/DMARC syntax + domain reputation), and URL-to-Markdown conversion for documentation pipelines. Custom scripts drift, npm packages bloat, and manual verification doesn't scale.</p>
+  <p><strong>Solution:</strong> <code>npx -y st2-dev-cli</code> — a single, ephemeral binary that runs anywhere Node.js exists. No global installs, no version lock-in, no Docker images. The GSTIN module implements the exact Mod-36 checksum specified by GSTN, including state-code extraction and tax-type classification. Email module performs RFC-compliant syntax validation plus live DNS lookups for SPF/DKIM/DMARC records. URL-to-Markdown uses readability algorithms to extract clean article content, stripping nav/ads while preserving semantic structure.</p>
+</div>
+
+<div class="card">
+  <h2>Practical Quickstart / Workflow</h2>
+  <h3>CI/CD Integration (GitHub Actions Example)</h3>
+  <pre><code># .github/workflows/validate.yml
+jobs:
+  gstin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate GSTINs in payload
+        run: |
+          npx -y st2-dev-cli gstin validate --input ./data/gstins.json --format json --fail-on-invalid
+  email-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sender domains
+        run: |
+          npx -y st2-dev-cli email hygiene --domains "$SENDER_DOMAINS" --format sarif --output email-results.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: email-results.sarif
+  url-to-md:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert reference URLs
+        run: |
+          npx -y st2-dev-cli url2md --urls-file ./docs/references.txt --output-dir ./docs/generated --front-matter</code></pre>
+  <h3>Local Ad-hoc Usage</h3>
+  <ul>
+    <li><code>npx -y st2-dev-cli gstin validate "27AAECM1234F1Z5"</code> — returns checksum status, state (27=Maharashtra), entity type, tax split</li>
+    <li><code>npx -y st2-dev-cli email hygiene example.com --json</code> — SPF/DKIM/DMARC records + alignment check</li>
+    <li><code>npx -y st2-dev-cli url2md "https://dev.to/yourpost" -o article.md</code> — clean Markdown with front matter</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>FAQ</h2>
+  <h3>Does st2-dev-cli cache or phone home?</h3>
+  <p>No. The <code>-y</code> flag auto-confirms the npx download; the binary runs entirely offline after fetch. No telemetry, no API keys required for core validation. DNS lookups for email hygiene use system resolvers only.</p>
+  <h3>Can I extend validation rules for internal GSTIN formats?</h3>
+  <p>Yes. Use <code>--custom-rules ./rules.js</code> exporting a function <code>(gstin, context) => { valid: boolean, errors: string[] }</code>. The CLI merges custom rules after built-in Mod-36 validation.</p>
+  <h3>How does URL-to-Markdown handle paywalled or JS-heavy sites?</h3>
+  <p>It fetches raw HTML (no headless browser). For JS-rendered content, pipe through a prerender service first: <code>curl -s "https://r.jina.ai/http://example.com" | npx -y st2-dev-cli url2md --stdin</code>. The CLI reads from stdin when <code>--stdin</code> is set.</p>
+</div><footer>© 2026 ST2 · <a href="https://swarajt2.github.io/">Studio Hub</a> · <a href="https://github.com/swarajt2">GitHub</a></footer></div></body></html>
