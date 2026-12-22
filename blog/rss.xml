@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Building a Zero-Bloat n8n RAG Pipeline: Scrape Any Webpage to Clean Markdown + Token Stats with CleanMD</title>
+    <link>https://swarajt2.github.io/blog/building-a-zero-bloat-n8n-rag-pipeline-scrape-any-webpage-to-clean-markd.html</link>
+    <guid>https://swarajt2.github.io/blog/building-a-zero-bloat-n8n-rag-pipeline-scrape-any-webpage-to-clean-markd.html</guid>
+    <pubDate>Tue, 22 Dec 2026 10:00:02 GMT</pubDate>
+    <description>Build an n8n ingestion pipeline that turns any URL into clean Markdown, gates on token stats, chunks by heading and feeds your vector store.</description>
+  </item>
+  <item>
     <title>Shipping Two Local-First MV3 Extensions to Edge &amp; Firefox with Offline ECDSA P-256 Licensing</title>
     <link>https://swarajt2.github.io/blog/shipping-two-local-first-mv3-extensions-to-edge-firefox-with-offline-ecd.html</link>
     <guid>https://swarajt2.github.io/blog/shipping-two-local-first-mv3-extensions-to-edge-firefox-with-offline-ecd.html</guid>
