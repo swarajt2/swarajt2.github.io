@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://swarajt2.github.io/solutions/</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/apify-mcp-server-zero-browser-ai-agent-tools.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/bulk-email-mx-spf-dmarc-verification-api-apify.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/chatgpt-folder-extension-edge-firefox-privacy.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/convert-website-sitemap-to-llm-markdown-rag-n8n.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/export-chatgpt-claude-gemini-to-markdown-edge-firefox.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/export-html-table-to-excel-csv-edge-firefox.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/indian-gstin-pan-ifsc-bulk-validation-api-cli.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/nodejs-cli-verify-indian-gstin-email-dmarc-markdown.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/scrape-html-tables-to-excel-without-python-edge-firefox.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/st2-mcp-server-cursor-claude-desktop-vscode-setup.html</loc></url>
-  <url><loc>https://swarajt2.github.io/solutions/woocommerce-india-gst-invoice-hpos-gstr1-checklist.html</loc></url>
+  <url><loc>https://swarajt2.github.io/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/how-to-stop-fake-saas-signups-in-node-js-disposable-domains-typo-detecti.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/building-a-zero-bloat-n8n-rag-pipeline-scrape-any-webpage-to-clean-markd.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/shipping-two-local-first-mv3-extensions-to-edge-firefox-with-offline-ecd.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/shipping-st2-mcp-server-zero-dependency-mcp-server-for-llm-markdown-seo-.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/why-regex-email-validation-fails-in-production-catch-disposable-domains-.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/5-fast-zero-browser-apify-actors-for-ai-rag-b2b-lead-enrichment-seo-audi.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/how-indian-gstin-mod-36-checksum-validation-cgst-sgst-igst-splits-actual.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://swarajt2.github.io/blog/cut-llm-token-costs-by-80-convert-any-webpage-to-clean-markdown-audit-ll.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
