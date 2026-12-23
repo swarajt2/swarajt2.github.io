@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Stop Losing Prompts Across ChatGPT, Claude & Gemini: Build a Local-First Slash Vault in Edge | ST2</title><meta name="description" content="Targets daily ChatGPT and Claude power users actively searching for prompt organization, funneling Edge Add-ons installs directly into PromptDock's $29 lifetime Pro license via Dodo."/><link rel="canonical" href="https://swarajt2.github.io/solutions/stop-losing-prompts-across-chatgpt-claude-and-gemini-build-a-local-first-slash-v.html"/><link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg"/><style>:root{--bg:#070b14;--panel:#0e1526;--line:#1e293b;--text:#e2e8f0;--mute:#94a3b8;--cyan:#22d3ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}a{color:var(--cyan);text-decoration:none}.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;font-size:18px}.brand img{width:30px;height:30px;border-radius:7px}.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.35);margin-bottom:12px}h1{font-size:clamp(26px,4.5vw,38px);line-height:1.2;margin:0 0 12px;color:#fff}.sub{color:var(--mute);font-size:17px;margin:0 0 22px}.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:600;font-size:14px}.btn.primary{background:linear-gradient(135deg,#06b6d4,#6366f1);border-color:transparent}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}h2{font-size:21px;color:#fff;margin:20px 0 10px}pre{background:#04070f;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px}code{font-family:ui-monospace,monospace;color:#a5f3fc}footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}</style></head><body><div class="wrap"><nav><a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2"/>ST2</a><div style="display:flex;gap:14px;font-size:14px"><a href="https://swarajt2.github.io/">Studio Hub</a><a href="https://swarajt2.github.io/blog/">Blog</a><a href="https://swarajt2.github.io/micro-apis/">Micro-APIs</a></div></nav><span class="pill">ST2 GUIDE</span><h1>Stop Losing Prompts Across ChatGPT, Claude & Gemini: Build a Local-First Slash Vault in Edge</h1><p class="sub">Targets daily ChatGPT and Claude power users actively searching for prompt organization, funneling Edge Add-ons installs directly into PromptDock's $29 lifetime Pro license via Dodo.</p><div class="cta-row"><a class="btn primary" href="https://microsoftedge.microsoft.com/addons/detail/nfgkopkjmboiffohpddemnkimbmnpfcb" target="_blank" rel="noopener">Try it now (free)</a>
+<a class="btn " href="https://swarajt2.github.io/solutions/" target="_blank" rel="noopener">Browse all ST2 tools</a></div><div class="card">
+  <h2>Problem &amp; Solution</h2>
+  <p>Power users of ChatGPT, Claude, and Gemini constantly copy‑paste prompts between browsers, tabs, and devices. The workflow is fragile: a lost clipboard, a browser crash, or a switch to a new model wipes the prompt forever. The result is duplicated effort, broken context, and wasted time.</p>
+  <p>The remedy is a <strong>local‑first Slash Vault</strong> that lives in the Edge browser as a lightweight add‑on. It stores every prompt as a plain‑text file in the user’s profile folder, indexed by a <code>/</code>‑prefixed slug (e.g., <code>/summarize‑article</code>). Because the vault is file‑based, it works offline, syncs with any cloud‑folder the user chooses, and never depends on a third‑party SaaS.</p>
+  <ul>
+    <li>Zero network latency – prompts load instantly.</li>
+    <li>Full control – you own the files, you decide the backup strategy.</li>
+    <li>Cross‑model compatibility – the same slug can be invoked in ChatGPT, Claude, or Gemini.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Practical Quickstart / Workflow</h2>
+  <h3>1. Install the Edge Add‑on</h3>
+  <p>Visit the Edge Add‑ons store, search for “Slash Vault”, and click <em>Add to Chrome</em>. The extension creates a <code>.slash‑vault</code> folder in <code>%USERPROFILE%\Documents</code> (Windows) or <code>~/Documents</code> (macOS).</p>
+  <h3>2. Create your first prompt</h3>
+  <p>Open the Vault UI (click the vault icon in the toolbar) and press <strong>New Prompt</strong>. Fill the fields and save.</p>
+  <pre><code># /summarize-article
+You are a concise editor. Summarize the following article in 3 bullet points:
+{{article}}</code></pre>
+  <h3>3. Invoke from any AI page</h3>
+  <p>When you’re on ChatGPT, Claude, or Gemini, type <code>/summarize-article</code> in the input box. The add‑on expands the slug into the stored prompt, preserving the <code>{{article}}</code> placeholder for your clipboard or selected text.</p>
+  <h3>4. Sync (optional)</h3>
+  <p>Link the <code>.slash‑vault</code> folder to a cloud sync service (OneDrive, Dropbox, iCloud). Because the vault is just files, any sync client works without extra configuration.</p>
+  <h3>5. Upgrade to PromptDock Pro</h3>
+  <p>For $29 lifetime you get:</p>
+  <ul>
+    <li>Tag‑based search and fuzzy matching.</li>
+    <li>Version history per prompt.</li>
+    <li>Export to JSON for team sharing.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>FAQ</h2>
+  <ul>
+    <li><strong>Do I need an internet connection?</strong> No. The vault works entirely offline; internet is only required for optional cloud sync.</li>
+    <li><strong>Can I use the vault with other browsers?</strong> The current release targets Edge. Community forks exist for Chrome and Firefox, but they are not officially supported.</li>
+    <li><strong>What happens if I delete the .slash‑vault folder?</strong> All prompts are stored as plain‑text files, so you can restore them from any backup or sync service you configured.</li>
+  </ul>
+</div><footer>© 2026 ST2 · <a href="https://swarajt2.github.io/">Studio Hub</a> · <a href="https://github.com/swarajt2">GitHub</a></footer></div></body></html>
