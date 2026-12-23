@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>How to Stop Fake SaaS Signups in Node.js: Disposable Domains, Typo Detection &amp; Live MX/DMARC Checks with MailGuard</title>
+    <link>https://swarajt2.github.io/blog/how-to-stop-fake-saas-signups-in-node-js-disposable-domains-typo-detecti.html</link>
+    <guid>https://swarajt2.github.io/blog/how-to-stop-fake-saas-signups-in-node-js-disposable-domains-typo-detecti.html</guid>
+    <pubDate>Wed, 23 Dec 2026 10:00:02 GMT</pubDate>
+    <description>Add layered email verification to a Node.js signup route: block disposable domains, suggest typo fixes, check live MX/SPF/DMARC, and fail open safely.</description>
+  </item>
+  <item>
     <title>Building a Zero-Bloat n8n RAG Pipeline: Scrape Any Webpage to Clean Markdown + Token Stats with CleanMD</title>
     <link>https://swarajt2.github.io/blog/building-a-zero-bloat-n8n-rag-pipeline-scrape-any-webpage-to-clean-markd.html</link>
     <guid>https://swarajt2.github.io/blog/building-a-zero-bloat-n8n-rag-pipeline-scrape-any-webpage-to-clean-markd.html</guid>
