@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Verify Indian Bank IFSC Codes &amp; Generate NPCI UPI Payment Links in Node.js and Python with IndiaBiz</title>
+    <link>https://swarajt2.github.io/blog/verify-indian-bank-ifsc-codes-generate-npci-upi-payment-links-in-node-js.html</link>
+    <guid>https://swarajt2.github.io/blog/verify-indian-bank-ifsc-codes-generate-npci-upi-payment-links-in-node-js.html</guid>
+    <pubDate>Thu, 24 Dec 2026 10:00:02 GMT</pubDate>
+    <description>Validate IFSC codes against the RBI registry and build NPCI-compliant UPI payment links and QR codes in Node.js and Python.</description>
+  </item>
+  <item>
     <title>How to Stop Fake SaaS Signups in Node.js: Disposable Domains, Typo Detection &amp; Live MX/DMARC Checks with MailGuard</title>
     <link>https://swarajt2.github.io/blog/how-to-stop-fake-saas-signups-in-node-js-disposable-domains-typo-detecti.html</link>
     <guid>https://swarajt2.github.io/blog/how-to-stop-fake-saas-signups-in-node-js-disposable-domains-typo-detecti.html</guid>
