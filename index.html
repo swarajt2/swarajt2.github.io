@@ -419,6 +419,7 @@
     .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
     .foot-links a:hover { color: var(--text); }
 
+    @media (min-width: 901px) { .grid-4.five { grid-template-columns: repeat(5, 1fr); } }
     @media (max-width: 900px) {
       .grid-3 { grid-template-columns: repeat(2, 1fr); }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -536,6 +537,17 @@
             <p>Mobile-responsive redesign, clean deployment, SSL setup, and copy/contact revisions for small businesses.</p>
             <div class="pcard-link">See how it works <span>→</span></div>
           </a>
+
+          <a class="pcard t-cyan" style="grid-column:1/-1" href="/privacy-widget.html">
+            <div class="pcard-top">
+              <div class="pcard-icon" aria-hidden="true">✓</div>
+              <span class="pcard-price">₹1,499 one-time</span>
+            </div>
+            <div class="pcard-cat">Website Widget · India</div>
+            <h3>Privacy Widget</h3>
+            <p>Holds tracking tags until visitors agree, and adds a clear notice and consent box to enquiry forms, in English and Hindi.</p>
+            <div class="pcard-link">View product <span>→</span></div>
+          </a>
         </div>
       </div>
     </section>
@@ -585,9 +597,9 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Free Web Tools</h2>
-          <p>Run directly in your browser. No sign-up required.</p>
+          <p>No sign-up required.</p>
         </div>
-        <div class="grid-4">
+        <div class="grid-4 five">
           <a class="tcard t-indigo" href="https://swarajt2.github.io/promptdock/templates.html">
             <div class="tcard-ico">AI</div>
             <strong>24 Prompt Templates</strong>
@@ -607,6 +619,11 @@
             <div class="tcard-ico">{ }</div>
             <strong>MV3 Validator</strong>
             <span>Check Manifest V3 files before store review.</span>
+          </a>
+          <a class="tcard t-rose" href="/privacy-check.html">
+            <div class="tcard-ico">✓</div>
+            <strong>Website Privacy Check</strong>
+            <span>Find trackers and forms with no consent or notice.</span>
           </a>
         </div>
       </div>
