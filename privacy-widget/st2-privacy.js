@@ -1,4 +1,4 @@
-/*! ST2 Privacy Widget 1.0.0 | (c) 2026 ST2 Studio | Licensed copy, see LICENSE.txt
+/*! ST2 Privacy Widget 1.0.1 | (c) 2026 ST2 Studio | Licensed copy, see LICENSE.txt
  * Load st2-privacy-config.js and then this file, both WITHOUT async/defer, as the first scripts in <head>. */
 (function () {
   'use strict';
@@ -10,17 +10,17 @@
   var lang = LANGS.indexOf((document.documentElement.lang || '').slice(0, 2)) > -1 ? document.documentElement.lang.slice(0, 2) : LANGS[0];
   function T_() {
     return {
-      en: { name: 'English', bar: 'We use analytics or advertising tools that collect data about your visit. They stay off unless you allow them.', yes: 'Allow', no: 'Reject', notice: 'Read the notice', choices: 'Privacy choices', title: 'Privacy notice', collect: 'What we collect and why', data: 'Data', why: 'Purpose', tracking: 'Analytics and advertising tools', on: 'On', off: 'Off', turnOff: 'Turn off', turnOn: 'Allow', withdraw: 'Withdraw consent', withdrawText: 'To withdraw consent for details you sent us, or to see, correct or erase them, contact', board: 'You can also complain to the Data Protection Board of India.', close: 'Close', agree: 'I agree that {business} may use the details in this form {purpose}.', need: 'Please tick this box to continue.', full: 'Full privacy policy', purpose: 'to reply to my enquiry' },
-      hi: { name: 'हिन्दी', bar: 'हम ऐसे एनालिटिक्स या विज्ञापन टूल इस्तेमाल करते हैं जो आपकी विज़िट का डेटा इकट्ठा करते हैं। आपकी अनुमति के बिना ये बंद रहते हैं।', yes: 'अनुमति दें', no: 'अस्वीकार करें', notice: 'सूचना पढ़ें', choices: 'गोपनीयता विकल्प', title: 'गोपनीयता सूचना', collect: 'हम क्या जानकारी लेते हैं और क्यों', data: 'जानकारी', why: 'उद्देश्य', tracking: 'एनालिटिक्स और विज्ञापन टूल', on: 'चालू', off: 'बंद', turnOff: 'बंद करें', turnOn: 'अनुमति दें', withdraw: 'सहमति वापस लें', withdrawText: 'अपनी दी हुई जानकारी के लिए सहमति वापस लेने, या उसे देखने, सुधारने या मिटाने के लिए संपर्क करें:', board: 'आप भारतीय डेटा संरक्षण बोर्ड में भी शिकायत कर सकते हैं।', close: 'बंद करें', agree: 'मैं सहमत हूँ कि {business} इस फ़ॉर्म की जानकारी का उपयोग {purpose} कर सकता है।', need: 'जारी रखने के लिए इस बॉक्स पर टिक करें।', full: 'पूरी गोपनीयता नीति', purpose: 'मेरी पूछताछ का जवाब देने के लिए' }
+      en: { name: 'English', bar: 'We use analytics or advertising tools that collect data about your visit. They stay off unless you allow them.', yes: 'Allow', no: 'Reject', notice: 'Read the notice', choices: 'Privacy choices', title: 'Privacy notice', collect: 'What we collect and why', data: 'Data', why: 'Purpose', tracking: 'Analytics and advertising tools', on: 'On', off: 'Off', turnOff: 'Turn off', turnOn: 'Allow', withdraw: 'Withdraw consent', withdrawText: 'To withdraw consent for details you sent us, or to see, correct or erase them, contact', board: 'You can also complain to the Data Protection Board of India.', close: 'Close', agree: 'I agree that {business} may use the details in this form {purpose}.', need: 'Please tick this box to continue.', full: 'Full privacy policy', purpose: 'to reply to my enquiry', order: 'to process my order' },
+      hi: { name: 'हिन्दी', bar: 'हम ऐसे एनालिटिक्स या विज्ञापन टूल इस्तेमाल करते हैं जो आपकी विज़िट का डेटा इकट्ठा करते हैं। आपकी अनुमति के बिना ये बंद रहते हैं।', yes: 'अनुमति दें', no: 'अस्वीकार करें', notice: 'सूचना पढ़ें', choices: 'गोपनीयता विकल्प', title: 'गोपनीयता सूचना', collect: 'हम क्या जानकारी लेते हैं और क्यों', data: 'जानकारी', why: 'उद्देश्य', tracking: 'एनालिटिक्स और विज्ञापन टूल', on: 'चालू', off: 'बंद', turnOff: 'बंद करें', turnOn: 'अनुमति दें', withdraw: 'सहमति वापस लें', withdrawText: 'अपनी दी हुई जानकारी के लिए सहमति वापस लेने, या उसे देखने, सुधारने या मिटाने के लिए संपर्क करें:', board: 'आप भारतीय डेटा संरक्षण बोर्ड में भी शिकायत कर सकते हैं।', close: 'बंद करें', agree: 'मैं सहमत हूँ कि {business} इस फ़ॉर्म की जानकारी का उपयोग {purpose} कर सकता है।', need: 'जारी रखने के लिए इस बॉक्स पर टिक करें।', full: 'पूरी गोपनीयता नीति', purpose: 'मेरी पूछताछ का जवाब देने के लिए', order: 'मेरा ऑर्डर पूरा करने के लिए' }
     };
   }
   function t(k) { var o = C.text && C.text[lang]; return (o && o[k]) || T_()[lang][k]; }
   function pick(v) { return v == null ? '' : typeof v === 'string' ? v : v[lang] || v.en || ''; }
-  function fill(s) { return s.replace('{business}', function () { return C.business || location.hostname; }).replace('{purpose}', function () { return pick(C.formPurpose) || t('purpose'); }); }
+  function fill(s, f) { return s.replace('{business}', function () { return C.business || location.hostname; }).replace('{purpose}', function () { return pick(C.formPurpose) || t(f && /checkout/i.test(f.className) ? 'order' : 'purpose'); }); }
 
   // ---- choice storage (stays in the visitor's browser; nothing is sent to ST2) ----
   var mem = null;
-  function read() { try { var s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === VER ? s : null; } catch (e) { return mem; } }
+  function read() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === VER) return s; } catch (e) {} return mem; }
   function write(c) { mem = { v: VER, tracking: c, at: new Date().toISOString() }; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
   function granted() { var s = read(); return !!s && s.tracking === 'granted'; }
 
@@ -46,7 +46,11 @@
   }
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
-  function signal(kind, ok) { var v = ok ? 'granted' : 'denied'; gtag('consent', kind, { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v }); }
+  function signal(kind, ok) {
+    var v = ok ? 'granted' : 'denied', o = { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v };
+    if (kind === 'default' && !ok) o.wait_for_update = 500;
+    gtag('consent', kind, o);
+  }
   if (on) signal('default', granted());
   function release() {
     held.splice(0).forEach(function (n) { app.call(document.head || document.documentElement, n); });
@@ -71,7 +75,8 @@
     var was = granted();
     write(ok ? 'granted' : 'denied');
     if (ok && !was) { signal('update', true); release(); }
-    if (!ok && was) { signal('update', false); clearCookies(); location.reload(); return; }
+    if (!ok) clearCookies();
+    if (!ok && was) { signal('update', false); location.reload(); return; }
     render();
   }
 
@@ -129,9 +134,10 @@
   }
 
   // ---- form notice + unticked consent box ----
-  var FIELD = /e-?mail|phone|mobile|whats ?app|contact.?(no|num)/i;
+  var FIELD = /e-?mail|phone|mobile|mob[ _.-]?(no|num)|whats ?app|contact.?(no|num)/i;
+  function skipped(f) { try { return !!C.skipForms && f.matches(C.skipForms); } catch (e) { return false; } }
   function wants(f) {
-    if (f.hasAttribute('data-st2-skip') || f.getAttribute('role') === 'search' || f.querySelector('.st2-consent')) return false;
+    if (f.hasAttribute('data-st2-skip') || f.getAttribute('role') === 'search' || skipped(f) || f.querySelector('.st2-consent')) return false;
     var i = [].filter.call(f.querySelectorAll('input,textarea'), function (x) { return !/^(hidden|submit|button|image|reset)$/.test(x.type); });
     if (i.some(function (x) { return x.type === 'password'; }) && i.length <= 3) return false; // login forms
     return i.some(function (x) { return x.type === 'email' || x.type === 'tel' || FIELD.test((x.name || '') + ' ' + (x.id || '') + ' ' + (x.placeholder || '')); });
@@ -139,32 +145,47 @@
   var n = 0;
   function addTo(f) {
     if (!wants(f)) return;
+    var state = f._st2 || (f._st2 = {}), first = !state.box; // sites such as WooCommerce redraw part of a form, so the box can be added again
     var id = 'st2-consent-' + (++n);
     var box = el('input', '', { type: 'checkbox', id: id, required: '', 'aria-describedby': id + '-e', style: 'width:20px;height:20px;margin:2px 10px 0 0;flex:none;appearance:auto;-webkit-appearance:checkbox;opacity:1;position:static' });
-    if (C.record !== false) box.name = 'privacy_consent';
-    var label = el('label', fill(t('agree')), { 'for': id, style: 'display:inline;font-weight:400;margin:0' });
+    var keep = C.record !== false && f.querySelector('input[type=hidden][name=privacy_consent]');
+    if (C.record !== false && !keep) box.name = 'privacy_consent';
+    var label = el('label', fill(t('agree'), f), { 'for': id, style: 'display:inline;font-weight:400;margin:0' });
     var link = el('button', t('notice'), { type: 'button', style: 'background:none;border:0;padding:0 0 0 4px;margin:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;width:auto;min-height:0', onclick: open });
     var err = el('div', '', { id: id + '-e', role: 'alert', style: 'color:#b42318;font-size:14px' });
     var wrap = el('div', '', { 'class': 'st2-consent', lang: lang, style: 'display:flex;align-items:flex-start;margin:12px 0;font-size:15px;line-height:1.5;text-align:left;width:100%' }, [box, el('div', '', { style: 'flex:1' }, [label, link, err])]);
-    box.addEventListener('change', function () { box.value = 'yes; notice ' + VER + '; ' + new Date().toISOString(); err.textContent = ''; });
-    f.addEventListener('submit', function (e) { if (!box.checked) { e.preventDefault(); e.stopImmediatePropagation(); err.textContent = t('need'); box.focus(); } }, true);
+    box.addEventListener('change', function () { state.value = box.value = 'yes; notice ' + VER + '; ' + new Date().toISOString(); if (keep) keep.value = box.checked ? box.value : ''; err.textContent = ''; });
+    if (!first && state.box.checked) { box.checked = true; box.value = state.value; if (keep) keep.value = box.value; }
+    state.box = box; state.err = err;
+    if (first) {
+      var stop = function (e) { if (!state.box.checked) { e.preventDefault(); e.stopImmediatePropagation(); state.err.textContent = t('need'); state.box.focus(); } };
+      f.addEventListener('submit', stop, true);
+      // Buttons with an onclick can call form.submit(), which skips the submit event.
+      f.addEventListener('click', function (e) { var x = e.target.closest && e.target.closest('button,input'); if (x && x.type === 'submit' && x.hasAttribute('onclick')) stop(e); }, true);
+    }
     var b = f.querySelectorAll('button[type=submit],input[type=submit],input[type=image],button:not([type])'), last = b[b.length - 1];
-    if (last) ins.call(last.parentNode, wrap, last); else app.call(f, wrap);
+    // In a one-line form (field and button side by side) go below the line, so the layout holds.
+    var line = null;
+    for (var p = last && last.parentNode; p; p = p.parentNode) { var g = getComputedStyle(p); if (/flex/.test(g.display) && !/column/.test(g.flexDirection) && p.querySelector('input:not([type=hidden]):not([type=submit]),textarea')) line = p; if (p === f) break; }
+    if (line === f) { f.style.flexWrap = 'wrap'; wrap.style.flex = '1 0 100%'; app.call(f, wrap); }
+    else if (line) ins.call(line.parentNode, wrap, line.nextSibling);
+    else if (last) ins.call(last.parentNode, wrap, last); else app.call(f, wrap);
   }
   function scan() { if (C.forms !== false) [].forEach.call(document.querySelectorAll('form'), addTo); }
-  function refreshForms() { [].forEach.call(document.querySelectorAll('.st2-consent'), function (w) { w.lang = lang; w.querySelector('label').textContent = fill(t('agree')); w.querySelector('button').textContent = t('notice'); }); }
+  function refreshForms() { [].forEach.call(document.querySelectorAll('.st2-consent'), function (w) { w.lang = lang; w.querySelector('label').textContent = fill(t('agree'), w.closest('form')); w.querySelector('button').textContent = t('notice'); }); }
 
   function start() {
     var host = el('div', '', { id: 'st2-privacy' });
     host.style.setProperty('--c', color);
+    host.style.setProperty('display', 'block', 'important'); // some themes hide empty divs
     root = host.attachShadow({ mode: 'open' });
     root.appendChild(el('style', CSS));
     app.call(document.body, host);
-    if (on && granted()) release();
+    if (!on || granted()) release();
     render(); scan();
     var q = 0;
     new MutationObserver(function () { if (!q) q = setTimeout(function () { q = 0; scan(); }, 150); }).observe(document.body, { childList: true, subtree: true });
   }
-  window.ST2Privacy = { open: open, allow: function () { choose(true); }, reject: function () { choose(false); }, status: read, version: '1.0.0' };
+  window.ST2Privacy = { open: open, allow: function () { choose(true); }, reject: function () { choose(false); }, status: read, version: '1.0.1' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
