@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Why Exporting HTML &amp; ARIA Tables to Real .xlsx Breaks (colspan, rowspan, OpenXML) — and How to Fix It Client-Side</title>
+    <link>https://swarajt2.github.io/blog/why-exporting-html-aria-tables-to-real-xlsx-breaks-colspan-rowspan-openx.html</link>
+    <guid>https://swarajt2.github.io/blog/why-exporting-html-aria-tables-to-real-xlsx-breaks-colspan-rowspan-openx.html</guid>
+    <pubDate>Fri, 25 Dec 2026 10:00:02 GMT</pubDate>
+    <description>Why HTML and ARIA table exports corrupt in Excel, how colspan/rowspan map to OpenXML merges, and how to fix it entirely in the browser.</description>
+  </item>
+  <item>
     <title>Verify Indian Bank IFSC Codes &amp; Generate NPCI UPI Payment Links in Node.js and Python with IndiaBiz</title>
     <link>https://swarajt2.github.io/blog/verify-indian-bank-ifsc-codes-generate-npci-upi-payment-links-in-node-js.html</link>
     <guid>https://swarajt2.github.io/blog/verify-indian-bank-ifsc-codes-generate-npci-upi-payment-links-in-node-js.html</guid>
