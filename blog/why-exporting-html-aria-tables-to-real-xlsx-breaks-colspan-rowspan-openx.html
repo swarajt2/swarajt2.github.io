@@ -166,7 +166,7 @@ download(
 // MIME: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</code></pre></div>
 <p>Doing it in the browser keeps data off your server, which matters for dashboards with sensitive numbers.</p>
 <h2>Skip the plumbing</h2>
-<p>If you just want the result, I built <strong>TableSnap</strong>, a free browser tool that exports HTML and ARIA tables to real <code>.xlsx</code> with merged cells handled, no upload required: <a href="https://swarajt2.github.io/tablesnap/." target="_blank" rel="noopener noreferrer">https://swarajt2.github.io/tablesnap/.</a> Try it on your trickiest merged-header table.</p>
+<p>If you just want the result, I built <strong>TableSnap</strong>, a browser extension that reads HTML and ARIA tables locally and fills merged <code>colspan</code>/<code>rowspan</code> values into every cell they cover: <a href="https://swarajt2.github.io/tablesnap/." target="_blank" rel="noopener noreferrer">https://swarajt2.github.io/tablesnap/.</a> The free version exports CSV, Google Sheets and Markdown, up to 50 rows at a time. Native <code>.xlsx</code> export and unlimited rows are in the Pro version ($19, one-time).</p>
 <h2>Takeaways</h2>
 <ul><li>CSV can't represent merges or types. Use OpenXML for real exports.</li><li>Resolve <code>rowspan</code> with an occupancy grid, not a simple column counter.</li><li>Treat ARIA grids separately and watch out for virtualization.</li><li>Validate merge ranges, escape XML, and sanitize sheet names.</li></ul>
   </article>
