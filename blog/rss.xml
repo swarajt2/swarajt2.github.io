@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>WooCommerce HPOS + India GST Compliance: Mod-36 GSTIN Validation, CGST/SGST vs IGST &amp; GSTR-1 CSVs</title>
+    <link>https://swarajt2.github.io/blog/woocommerce-hpos-india-gst-compliance-mod-36-gstin-validation-cgst-sgst-.html</link>
+    <guid>https://swarajt2.github.io/blog/woocommerce-hpos-india-gst-compliance-mod-36-gstin-validation-cgst-sgst-.html</guid>
+    <pubDate>Sat, 26 Dec 2026 10:00:01 GMT</pubDate>
+    <description>Make WooCommerce India GST work with HPOS: HPOS-safe order code, Mod-36 GSTIN checksum, CGST/SGST vs IGST splits and GSTR-1 CSV prep.</description>
+  </item>
+  <item>
     <title>Why Exporting HTML &amp; ARIA Tables to Real .xlsx Breaks (colspan, rowspan, OpenXML) — and How to Fix It Client-Side</title>
     <link>https://swarajt2.github.io/blog/why-exporting-html-aria-tables-to-real-xlsx-breaks-colspan-rowspan-openx.html</link>
     <guid>https://swarajt2.github.io/blog/why-exporting-html-aria-tables-to-real-xlsx-breaks-colspan-rowspan-openx.html</guid>
