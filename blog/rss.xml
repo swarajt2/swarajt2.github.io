@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Auditing Websites for WCAG 2.1 Accessibility &amp; Page Bloat in Pure Node.js (No Headless Browser)</title>
+    <link>https://swarajt2.github.io/blog/auditing-websites-for-wcag-2-1-accessibility-page-bloat-in-pure-node-js-.html</link>
+    <guid>https://swarajt2.github.io/blog/auditing-websites-for-wcag-2-1-accessibility-page-bloat-in-pure-node-js-.html</guid>
+    <pubDate>Sun, 27 Dec 2026 10:00:02 GMT</pubDate>
+    <description>Catch structural WCAG 2.1 accessibility defects and HTML bloat in milliseconds with pure Node.js — no Playwright, Puppeteer, or Chromium RAM overhead.</description>
+  </item>
+  <item>
     <title>WooCommerce HPOS + India GST Compliance: Mod-36 GSTIN Validation, CGST/SGST vs IGST &amp; GSTR-1 CSVs</title>
     <link>https://swarajt2.github.io/blog/woocommerce-hpos-india-gst-compliance-mod-36-gstin-validation-cgst-sgst-.html</link>
     <guid>https://swarajt2.github.io/blog/woocommerce-hpos-india-gst-compliance-mod-36-gstin-validation-cgst-sgst-.html</guid>
