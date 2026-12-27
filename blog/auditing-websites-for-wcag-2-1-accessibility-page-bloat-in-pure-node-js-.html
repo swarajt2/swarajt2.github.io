@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Auditing Websites for WCAG 2.1 Accessibility &amp; Page Bloat in Pure Node.js (No Headless Browser) | ST2 Engineering Blog</title>
+<meta name="description" content="Catch structural WCAG 2.1 accessibility defects and HTML bloat in milliseconds with pure Node.js — no Playwright, Puppeteer, or Chromium RAM overhead." />
+<link rel="canonical" href="https://swarajt2.github.io/blog/auditing-websites-for-wcag-2-1-accessibility-page-bloat-in-pure-node-js-.html" />
+<link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Auditing Websites for WCAG 2.1 Accessibility &amp; Page Bloat in Pure Node.js (No Headless Browser)" />
+<meta property="og:description" content="Catch structural WCAG 2.1 accessibility defects and HTML bloat in milliseconds with pure Node.js — no Playwright, Puppeteer, or Chromium RAM overhead." />
+<meta property="og:url" content="https://swarajt2.github.io/blog/auditing-websites-for-wcag-2-1-accessibility-page-bloat-in-pure-node-js-.html" />
+<meta property="og:site_name" content="ST2" />
+<link rel="alternate" type="application/rss+xml" title="ST2 Engineering Blog RSS" href="https://swarajt2.github.io/blog/rss.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Auditing Websites for WCAG 2.1 Accessibility & Page Bloat in Pure Node.js (No Headless Browser)","description":"Catch structural WCAG 2.1 accessibility defects and HTML bloat in milliseconds with pure Node.js — no Playwright, Puppeteer, or Chromium RAM overhead.","datePublished":"2026-12-27T10:00:02.189Z","author":{"@type":"Organization","name":"ST2","url":"https://swarajt2.github.io/"},"mainEntityOfPage":"https://swarajt2.github.io/blog/auditing-websites-for-wcag-2-1-accessibility-page-bloat-in-pure-node-js-.html"}</script>
+<style>
+:root{--bg:#07090f;--panel:#0d121c;--panel2:#121927;--line:#1d2638;--text:#e6ecf7;--mute:#93a1ba;--cyan:#22d3ee;--indigo:#818cf8;--emerald:#34d399}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(760px 360px at 15% -5%,rgba(34,211,238,.1),transparent),radial-gradient(640px 340px at 90% 0,rgba(129,140,248,.12),transparent)}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:800;color:#fff;font-size:16px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.nav a{color:var(--mute)}.nav a:hover{color:#fff;text-decoration:none}
+main{padding:36px 0 64px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.32);color:#c7d2fe}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.lead{color:var(--mute);font-size:17px;margin:0 0 28px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+article h2{font-size:22px;margin:28px 0 10px;color:#fff;letter-spacing:-.01em}
+article h3{font-size:18px;margin:22px 0 8px;color:#fff}
+article p{margin:0 0 14px;color:#d6deee}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:#d6deee}
+article li{margin:5px 0}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:#141c2c;border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:#c7d2fe;word-break:break-word}
+article blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--cyan);background:rgba(34,211,238,.06);border-radius:0 8px 8px 0;color:var(--mute)}
+article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.codewrap{margin:16px 0;background:#04070d;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.codebar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#0b101b;border-bottom:1px solid var(--line);font:600 11.5px ui-monospace,monospace;color:var(--mute);text-transform:uppercase}
+.copy-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:11.5px;cursor:pointer}
+.copy-btn.ok{color:var(--emerald);border-color:var(--emerald)}
+.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dbe4f5}
+.codewrap pre code{background:none;border:0;padding:0;word-break:normal}
+.tbl-wrap{width:100%;overflow-x:auto;margin:16px 0}
+table{width:100%;min-width:460px;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:12px;text-transform:uppercase}
+.cta-box{margin-top:28px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:16px;padding:24px}
+.cta-box h2{margin:0 0 8px;font-size:21px;color:#fff}
+.cta-box p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);color:#fff;background:var(--panel2)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--indigo));color:#04060b;border:0}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.post-grid{display:grid;gap:14px}
+.post-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
+.post-card:hover{border-color:var(--cyan);text-decoration:none}
+.post-card h2{margin:0 0 8px;font-size:20px;color:#fff}
+.post-card p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:600px){article{padding:18px}.btn-row .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2" width="26" height="26" />ST2</a>
+  <nav class="nav">
+    <a href="https://swarajt2.github.io/blog/">Blog</a>
+    <a href="https://swarajt2.github.io/micro-apis/">REST APIs</a>
+    <a href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Apify Actors</a>
+    <a href="https://swarajt2.github.io/">All Tools</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="meta"><span>2026-12-27</span><span>·</span><span>ST2 Engineering</span><span class="tag">#webdev</span><span class="tag">#accessibility</span><span class="tag">#nodejs</span><span class="tag">#javascript</span></div>
+  <h1>Auditing Websites for WCAG 2.1 Accessibility &amp; Page Bloat in Pure Node.js (No Headless Browser)</h1>
+  <p class="lead">Catch structural WCAG 2.1 accessibility defects and HTML bloat in milliseconds with pure Node.js — no Playwright, Puppeteer, or Chromium RAM overhead.</p>
+  <article>
+<p>Running headless Chromium for every site check eats gigabytes of RAM and adds 5–15 seconds per URL. Yet a surprising share of real-world accessibility and performance issues live directly in the initial HTML document: missing <code>alt</code> attributes, unlabeled form inputs, icon-only buttons with no accessible name, zoom-blocking viewports, and bloated <code>&lt;head&gt;</code> scripts.</p>
+<p>If you manage client sites or run a small agency — especially with the EU Accessibility Act (EAA) already in effect since June 2025 — a fast HTML pre-check lets you triage dozens of pages in seconds before doing manual keyboard and screen-reader testing.</p>
+<blockquote>Automated HTML checks catch structural defects only. They are not a legal opinion or a WCAG, ADA, or EAA compliance certificate; manual keyboard, contrast, and screen-reader testing is still required.</blockquote>
+<hr />
+<h2>1. Fetch safely with an AbortController and size cap</h2>
+<p>Never <code>await res.text()</code> blindly on unknown websites — a misconfigured server can stream megabytes of HTML. Stream up to a hard cap (for example, 256 KB) and time out cleanly:</p>
+<div class="codewrap"><div class="codebar"><span>javascript</span><button type="button" class="copy-btn">Copy</button></div><pre><code>async function fetchHtmlCapped(url, timeoutMs = 10000, maxBytes = 256 * 1024) {
+  const ac = new AbortController();
+  const timer = setTimeout(() =&gt; ac.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      signal: ac.signal,
+      redirect: 'follow',
+      headers: { 'User-Agent': 'a11y-precheck/1.0' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const reader = res.body.getReader();
+    const chunks = [];
+    let total = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const rem = maxBytes - total;
+      if (value.byteLength &gt; rem) {
+        chunks.push(value.subarray(0, rem));
+        total += rem;
+        await reader.cancel().catch(() =&gt; {});
+        break;
+      }
+      chunks.push(value);
+      total += value.byteLength;
+    }
+    return {
+      finalUrl: res.url,
+      bytes: total,
+      html: Buffer.concat(chunks).toString('utf8'),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}</code></pre></div>
+<h2>2. High-signal WCAG structural checks</h2>
+<p>Once you have the HTML string, strip <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> blocks first so regex checks don't false-positive on JavaScript templates:</p>
+<div class="codewrap"><div class="codebar"><span>javascript</span><button type="button" class="copy-btn">Copy</button></div><pre><code>function auditHtml(html, bytes) {
+  const clean = html
+    .replace(/&lt;(script|style)\b[\s\S]*?&lt;\/\1&gt;/gi, ' ');
+
+  // 1. Missing &lt;html lang=&quot;...&quot;&gt; (WCAG 3.1.1)
+  const hasLang = /&lt;html\b[^&gt;]*\blang\s*=\s*[&quot;'][a-z]{2,}/i.test(html);
+
+  // 2. Viewport blocking pinch-to-zoom (WCAG 1.4.4)
+  const vpMatch = html.match(/&lt;meta\b[^&gt;]*name=[&quot;']viewport[&quot;'][^&gt;]*&gt;/i);
+  const blocksZoom = vpMatch
+    ? /user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0+)?\b/i.test(vpMatch[0])
+    : false;
+
+  // 3. Images missing alt attribute (WCAG 1.1.1)
+  // Note: alt=&quot;&quot; is valid for decorative images; missing alt entirely is not.
+  const imgs = [...clean.matchAll(/&lt;img\b[^&gt;]*&gt;/gi)];
+  const missingAlt = imgs.filter(m =&gt; !/\balt\s*=/i.test(m[0])).length;
+
+  // 4. Empty icon-only buttons without aria-label or visible text (WCAG 4.1.2)
+  const btns = [...clean.matchAll(/&lt;button\b([^&gt;]*)&gt;([\s\S]*?)&lt;\/button&gt;/gi)];
+  const emptyButtons = btns.filter(([, attrs, inner]) =&gt; {
+    if (/\b(aria-label|aria-labelledby|title)\s*=\s*[&quot;'][^&quot;']+[&quot;']/i.test(attrs)) return false;
+    const text = inner.replace(/&lt;[^&gt;]+&gt;/g, '').trim();
+    const imgAlt = /&lt;img\b[^&gt;]*\balt\s*=\s*[&quot;'][^&quot;']+[&quot;']/i.test(inner);
+    return !text &amp;&amp; !imgAlt;
+  }).length;
+
+  // 5. Render-blocking scripts in &lt;head&gt;
+  const head = (html.match(/&lt;head\b[^&gt;]*&gt;([\s\S]*?)&lt;\/head&gt;/i) || [])[1] || '';
+  const blockingScripts = [...head.matchAll(/&lt;script\b[^&gt;]*\bsrc=/gi)]
+    .filter(m =&gt; !/\b(async|defer|type\s*=\s*[&quot;']module[&quot;'])/i.test(m[0])).length;
+
+  return {
+    htmlKb: Math.round(bytes / 1024),
+    hasLang,
+    blocksZoom,
+    totalImages: imgs.length,
+    missingAlt,
+    emptyButtons,
+    blockingScripts,
+  };
+}</code></pre></div>
+<h2>3. Common false positives to avoid</h2>
+<ul><li><strong>Decorative images:</strong> <code>alt=&quot;&quot;</code> is intentional and valid under WCAG 1.1.1. Only flag <code>&lt;img&gt;</code> tags with no <code>alt</code> attribute at all.</li><li><strong>Hidden inputs:</strong> When checking form inputs for <code>&lt;label for=&quot;...&quot;&gt;</code> or <code>aria-label</code>, exclude <code>type=&quot;hidden&quot;</code>, <code>type=&quot;submit&quot;</code>, <code>type=&quot;button&quot;</code>, and <code>type=&quot;reset&quot;</code>.</li><li><strong>Wrapped labels:</strong> An <code>&lt;input&gt;</code> nested directly inside <code>&lt;label&gt;Email &lt;input type=&quot;email&quot;&gt;&lt;/label&gt;</code> is validly labeled even without a <code>for</code>/<code>id</code> pair.</li><li><strong>JS overlays:</strong> Adding a third-party accessibility overlay widget does not fix broken markup, missing labels, or zoom-locked viewports — native HTML fixes are small and permanent.</li></ul>
+<h2>Try a live check or get an unbranded report</h2>
+<ul><li><strong>Quick JSON API check:</strong> You can test a public URL directly with our edge Compliance Audit API: <code>https://compliance-audit-api.swaraj-throw.workers.dev/audit?url=https://example.com</code></li><li><strong>For web agencies:</strong> If you want a free unbranded WCAG + speed audit with a paste-in fix patch for one client site (or flat-fee native code fixes at $149/site), details are here: <a href="https://swarajt2.github.io/agency-audits.html" target="_blank" rel="noopener noreferrer">https://swarajt2.github.io/agency-audits.html</a></li></ul>
+  </article>
+  <section class="cta-box">
+    <h2>Skip the boilerplate — run ST2 tools in production</h2>
+    <p>Explore our live zero-browser Apify Store Actors (Pay-Per-Event), RapidAPI edge endpoints (free 100 req/mo tier), and local-first developer tools.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Browse ST2 Apify Actors →</a>
+      <a class="btn" href="https://swarajt2.github.io/micro-apis/">REST API Docs (RapidAPI)</a>
+      <a class="btn" href="https://swarajt2.github.io/">All ST2 Products</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">&copy; 2026 ST2 · <a href="https://swarajt2.github.io/blog/">All Articles</a> · <a href="https://swarajt2.github.io/blog/rss.xml">RSS Feed</a> · <a href="https://github.com/swarajt2">GitHub</a></div></footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var code=b.closest('.codewrap').querySelector('pre').textContent;
+    navigator.clipboard.writeText(code).then(function(){
+      b.textContent='Copied ✓';b.classList.add('ok');
+      setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
