@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Holding Tracking Scripts Until Consent in Plain JavaScript (Preparing Websites for India's May 2027 DPDP Rules)</title>
+    <link>https://swarajt2.github.io/blog/holding-tracking-scripts-until-consent-in-plain-javascript-preparing-web.html</link>
+    <guid>https://swarajt2.github.io/blog/holding-tracking-scripts-until-consent-in-plain-javascript-preparing-web.html</guid>
+    <pubDate>Mon, 28 Dec 2026 10:00:02 GMT</pubDate>
+    <description>How to block analytics and ad pixels until visitors explicitly click Allow, and record form consent with plain JavaScript — no heavy SaaS tag manager needed.</description>
+  </item>
+  <item>
     <title>Auditing Websites for WCAG 2.1 Accessibility &amp; Page Bloat in Pure Node.js (No Headless Browser)</title>
     <link>https://swarajt2.github.io/blog/auditing-websites-for-wcag-2-1-accessibility-page-bloat-in-pure-node-js-.html</link>
     <guid>https://swarajt2.github.io/blog/auditing-websites-for-wcag-2-1-accessibility-page-bloat-in-pure-node-js-.html</guid>
