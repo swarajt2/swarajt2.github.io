@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Adding a Validated Custom Field to WooCommerce Checkout (HPOS-Safe PHP Example: Indian Buyer GSTIN) | ST2 Engineering Blog</title>
+<meta name="description" content="Step-by-step HPOS-compatible PHP code to add an optional Buyer GSTIN field to WooCommerce checkout, validate its Mod-36 check digit, and save it safely." />
+<link rel="canonical" href="https://swarajt2.github.io/blog/adding-a-validated-custom-field-to-woocommerce-checkout-hpos-safe-php-ex.html" />
+<link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Adding a Validated Custom Field to WooCommerce Checkout (HPOS-Safe PHP Example: Indian Buyer GSTIN)" />
+<meta property="og:description" content="Step-by-step HPOS-compatible PHP code to add an optional Buyer GSTIN field to WooCommerce checkout, validate its Mod-36 check digit, and save it safely." />
+<meta property="og:url" content="https://swarajt2.github.io/blog/adding-a-validated-custom-field-to-woocommerce-checkout-hpos-safe-php-ex.html" />
+<meta property="og:site_name" content="ST2" />
+<link rel="alternate" type="application/rss+xml" title="ST2 Engineering Blog RSS" href="https://swarajt2.github.io/blog/rss.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Adding a Validated Custom Field to WooCommerce Checkout (HPOS-Safe PHP Example: Indian Buyer GSTIN)","description":"Step-by-step HPOS-compatible PHP code to add an optional Buyer GSTIN field to WooCommerce checkout, validate its Mod-36 check digit, and save it safely.","datePublished":"2026-12-29T10:00:02.196Z","author":{"@type":"Organization","name":"ST2","url":"https://swarajt2.github.io/"},"mainEntityOfPage":"https://swarajt2.github.io/blog/adding-a-validated-custom-field-to-woocommerce-checkout-hpos-safe-php-ex.html"}</script>
+<style>
+:root{--bg:#07090f;--panel:#0d121c;--panel2:#121927;--line:#1d2638;--text:#e6ecf7;--mute:#93a1ba;--cyan:#22d3ee;--indigo:#818cf8;--emerald:#34d399}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(760px 360px at 15% -5%,rgba(34,211,238,.1),transparent),radial-gradient(640px 340px at 90% 0,rgba(129,140,248,.12),transparent)}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:800;color:#fff;font-size:16px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.nav a{color:var(--mute)}.nav a:hover{color:#fff;text-decoration:none}
+main{padding:36px 0 64px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.32);color:#c7d2fe}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.lead{color:var(--mute);font-size:17px;margin:0 0 28px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+article h2{font-size:22px;margin:28px 0 10px;color:#fff;letter-spacing:-.01em}
+article h3{font-size:18px;margin:22px 0 8px;color:#fff}
+article p{margin:0 0 14px;color:#d6deee}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:#d6deee}
+article li{margin:5px 0}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:#141c2c;border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:#c7d2fe;word-break:break-word}
+article blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--cyan);background:rgba(34,211,238,.06);border-radius:0 8px 8px 0;color:var(--mute)}
+article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.codewrap{margin:16px 0;background:#04070d;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.codebar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#0b101b;border-bottom:1px solid var(--line);font:600 11.5px ui-monospace,monospace;color:var(--mute);text-transform:uppercase}
+.copy-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:11.5px;cursor:pointer}
+.copy-btn.ok{color:var(--emerald);border-color:var(--emerald)}
+.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dbe4f5}
+.codewrap pre code{background:none;border:0;padding:0;word-break:normal}
+.tbl-wrap{width:100%;overflow-x:auto;margin:16px 0}
+table{width:100%;min-width:460px;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:12px;text-transform:uppercase}
+.cta-box{margin-top:28px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:16px;padding:24px}
+.cta-box h2{margin:0 0 8px;font-size:21px;color:#fff}
+.cta-box p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);color:#fff;background:var(--panel2)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--indigo));color:#04060b;border:0}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.post-grid{display:grid;gap:14px}
+.post-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
+.post-card:hover{border-color:var(--cyan);text-decoration:none}
+.post-card h2{margin:0 0 8px;font-size:20px;color:#fff}
+.post-card p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:600px){article{padding:18px}.btn-row .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2" width="26" height="26" />ST2</a>
+  <nav class="nav">
+    <a href="https://swarajt2.github.io/blog/">Blog</a>
+    <a href="https://swarajt2.github.io/micro-apis/">REST APIs</a>
+    <a href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Apify Actors</a>
+    <a href="https://swarajt2.github.io/">All Tools</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="meta"><span>2026-12-29</span><span>·</span><span>ST2 Engineering</span><span class="tag">#woocommerce</span><span class="tag">#wordpress</span><span class="tag">#php</span><span class="tag">#india</span></div>
+  <h1>Adding a Validated Custom Field to WooCommerce Checkout (HPOS-Safe PHP Example: Indian Buyer GSTIN)</h1>
+  <p class="lead">Step-by-step HPOS-compatible PHP code to add an optional Buyer GSTIN field to WooCommerce checkout, validate its Mod-36 check digit, and save it safely.</p>
+  <article>
+<p>Most older WordPress tutorials for adding a custom WooCommerce checkout field still call <code>update_post_meta( $order_id, ... )</code> and <code>get_post_meta( $order_id, ... )</code>. Since WooCommerce rolled out <strong>High-Performance Order Storage (HPOS)</strong>, orders no longer live in <code>wp_posts</code> / <code>wp_postmeta</code> — those snippets silently stop saving or displaying data.</p>
+<p>Below is a complete, HPOS-safe pattern using a real-world Indian WooCommerce requirement: capturing and validating an optional <strong>15-character Buyer GSTIN</strong> on checkout.</p>
+<hr />
+<h2>1. Declare HPOS compatibility in your plugin</h2>
+<p>First, tell WooCommerce your plugin uses the CRUD order APIs instead of post meta:</p>
+<div class="codewrap"><div class="codebar"><span>php</span><button type="button" class="copy-btn">Copy</button></div><pre><code>add_action( 'before_woocommerce_init', function () {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+            'custom_order_tables',
+            __FILE__,
+            true
+        );
+    }
+} );</code></pre></div>
+<h2>2. Add the optional field to classic checkout</h2>
+<div class="codewrap"><div class="codebar"><span>php</span><button type="button" class="copy-btn">Copy</button></div><pre><code>add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
+    $fields['billing']['billing_gstin'] = array(
+        'type'        =&gt; 'text',
+        'label'       =&gt; __( 'Buyer GSTIN (Optional — for GST Tax Invoice)', 'gstsnap-india-gst' ),
+        'placeholder' =&gt; '27AAPFU0939F1ZV',
+        'required'    =&gt; false,
+        'maxlength'   =&gt; 15,
+        'class'       =&gt; array( 'form-row-wide' ),
+        'priority'    =&gt; 120,
+    );
+    return $fields;
+} );</code></pre></div>
+<h2>3. Validate format + official Mod-36 checksum</h2>
+<p>A regex alone lets mistyped GSTINs slip through. Checking the 15th character with the Mod-36 algorithm catches almost every typo right on the checkout page:</p>
+<div class="codewrap"><div class="codebar"><span>php</span><button type="button" class="copy-btn">Copy</button></div><pre><code>function st2_is_valid_gstin( $gstin ) {
+    $gstin = strtoupper( trim( (string) $gstin ) );
+    if ( ! preg_match( '/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/', $gstin ) ) {
+        return false;
+    }
+    $chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    $sum   = 0;
+    for ( $i = 0; $i &lt; 14; $i++ ) {
+        $val  = strpos( $chars, $gstin[ $i ] );
+        $prod = $val * ( ( $i % 2 === 0 ) ? 1 : 2 );
+        $sum += intdiv( $prod, 36 ) + ( $prod % 36 );
+    }
+    $check = $chars[ ( 36 - ( $sum % 36 ) ) % 36 ];
+    return $gstin[14] === $check;
+}
+
+add_action( 'woocommerce_checkout_process', function () {
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    $raw = isset( $_POST['billing_gstin'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_gstin'] ) ) : '';
+    if ( '' !== $raw &amp;&amp; ! st2_is_valid_gstin( $raw ) ) {
+        wc_add_notice( __( 'Please enter a valid 15-character GSTIN (checksum mismatch).', 'gstsnap-india-gst' ), 'error' );
+    }
+} );</code></pre></div>
+<h2>4. Save and read the field the HPOS way</h2>
+<p>Use <code>woocommerce_checkout_create_order</code> — it passes the <code>$order</code> object directly before it is persisted, so it works identically on HPOS and legacy post storage:</p>
+<div class="codewrap"><div class="codebar"><span>php</span><button type="button" class="copy-btn">Copy</button></div><pre><code>add_action( 'woocommerce_checkout_create_order', function ( $order ) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    $raw = isset( $_POST['billing_gstin'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_POST['billing_gstin'] ) ) ) : '';
+    if ( '' !== $raw &amp;&amp; st2_is_valid_gstin( $raw ) ) {
+        $order-&gt;update_meta_data( '_billing_gstin', $raw );
+    }
+} );
+
+// Display on the WooCommerce Admin Order screen (works under HPOS)
+add_action( 'woocommerce_admin_order_data_after_billing_address', function ( $order ) {
+    $gstin = $order-&gt;get_meta( '_billing_gstin' );
+    if ( $gstin ) {
+        echo '&lt;p&gt;&lt;strong&gt;' . esc_html__( 'Buyer GSTIN:', 'gstsnap-india-gst' ) . '&lt;/strong&gt; ' . esc_html( $gstin ) . '&lt;/p&gt;';
+    }
+} );</code></pre></div>
+<h2>Want the full GST workflow out of the box?</h2>
+<p>If you don't want to maintain custom snippets for HSN/SAC codes, intra-state CGST + SGST vs inter-state IGST splits, and printable tax invoices, you can install our free <strong>GSTSnap India GST</strong> plugin straight from WordPress.org:</p>
+<ul><li><strong>Free plugin on WordPress.org:</strong> <a href="https://wordpress.org/plugins/gstsnap-india-gst/" target="_blank" rel="noopener noreferrer">https://wordpress.org/plugins/gstsnap-india-gst/</a> (HPOS compatible, no external requests, includes Store GST profile, Mod-36 GSTIN validation, HSN/SAC codes, custom invoice prefixes, CGST/SGST vs IGST breakdown, and printable GST Tax Invoices).</li><li><strong>Optional GSTR-1 CSV add-on (GSTSnap Pro, $39 one-time):</strong> <a href="https://swarajt2.github.io/gstsnap/" target="_blank" rel="noopener noreferrer">https://swarajt2.github.io/gstsnap/</a> (adds monthly GSTR-1 B2B, B2CS State-Wise, and HSN/SAC Summary CSV exports).</li></ul>
+  </article>
+  <section class="cta-box">
+    <h2>Skip the boilerplate — run ST2 tools in production</h2>
+    <p>Explore our live zero-browser Apify Store Actors (Pay-Per-Event), RapidAPI edge endpoints (free 100 req/mo tier), and local-first developer tools.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Browse ST2 Apify Actors →</a>
+      <a class="btn" href="https://swarajt2.github.io/micro-apis/">REST API Docs (RapidAPI)</a>
+      <a class="btn" href="https://swarajt2.github.io/">All ST2 Products</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">&copy; 2026 ST2 · <a href="https://swarajt2.github.io/blog/">All Articles</a> · <a href="https://swarajt2.github.io/blog/rss.xml">RSS Feed</a> · <a href="https://github.com/swarajt2">GitHub</a></div></footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var code=b.closest('.codewrap').querySelector('pre').textContent;
+    navigator.clipboard.writeText(code).then(function(){
+      b.textContent='Copied ✓';b.classList.add('ok');
+      setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
