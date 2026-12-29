@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Adding a Validated Custom Field to WooCommerce Checkout (HPOS-Safe PHP Example: Indian Buyer GSTIN)</title>
+    <link>https://swarajt2.github.io/blog/adding-a-validated-custom-field-to-woocommerce-checkout-hpos-safe-php-ex.html</link>
+    <guid>https://swarajt2.github.io/blog/adding-a-validated-custom-field-to-woocommerce-checkout-hpos-safe-php-ex.html</guid>
+    <pubDate>Tue, 29 Dec 2026 10:00:02 GMT</pubDate>
+    <description>Step-by-step HPOS-compatible PHP code to add an optional Buyer GSTIN field to WooCommerce checkout, validate its Mod-36 check digit, and save it safely.</description>
+  </item>
+  <item>
     <title>Holding Tracking Scripts Until Consent in Plain JavaScript (Preparing Websites for India's May 2027 DPDP Rules)</title>
     <link>https://swarajt2.github.io/blog/holding-tracking-scripts-until-consent-in-plain-javascript-preparing-web.html</link>
     <guid>https://swarajt2.github.io/blog/holding-tracking-scripts-until-consent-in-plain-javascript-preparing-web.html</guid>
