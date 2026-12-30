@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Bulk-Validating Indian Vendor GSTINs (Mod-36), PANs &amp; IFSC Codes in Node.js Accounting Pipelines</title>
+    <link>https://swarajt2.github.io/blog/bulk-validating-indian-vendor-gstins-mod-36-pans-ifsc-codes-in-node-js-a.html</link>
+    <guid>https://swarajt2.github.io/blog/bulk-validating-indian-vendor-gstins-mod-36-pans-ifsc-codes-in-node-js-a.html</guid>
+    <pubDate>Wed, 30 Dec 2026 10:00:02 GMT</pubDate>
+    <description>Catch mistyped Indian vendor GSTINs, PANs, and bank IFSC codes before they break GSTR-1 uploads or NEFT/IMPS payouts.</description>
+  </item>
+  <item>
     <title>Adding a Validated Custom Field to WooCommerce Checkout (HPOS-Safe PHP Example: Indian Buyer GSTIN)</title>
     <link>https://swarajt2.github.io/blog/adding-a-validated-custom-field-to-woocommerce-checkout-hpos-safe-php-ex.html</link>
     <guid>https://swarajt2.github.io/blog/adding-a-validated-custom-field-to-woocommerce-checkout-hpos-safe-php-ex.html</guid>
