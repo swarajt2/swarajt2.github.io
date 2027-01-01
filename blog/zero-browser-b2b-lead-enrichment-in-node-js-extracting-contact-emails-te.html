@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zero-Browser B2B Lead Enrichment in Node.js: Extracting Contact Emails, Tech Stacks &amp; Filtering Dead MX Hosts | ST2 Engineering Blog</title>
+<meta name="description" content="Enrich business domains in milliseconds using pure Node.js fetch + dns/promises — detect Shopify/WordPress/GA4, extract valid emails, and drop domains with dead mail records." />
+<link rel="canonical" href="https://swarajt2.github.io/blog/zero-browser-b2b-lead-enrichment-in-node-js-extracting-contact-emails-te.html" />
+<link rel="icon" type="image/svg+xml" href="https://swarajt2.github.io/st2-logo.svg" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Zero-Browser B2B Lead Enrichment in Node.js: Extracting Contact Emails, Tech Stacks &amp; Filtering Dead MX Hosts" />
+<meta property="og:description" content="Enrich business domains in milliseconds using pure Node.js fetch + dns/promises — detect Shopify/WordPress/GA4, extract valid emails, and drop domains with dead mail records." />
+<meta property="og:url" content="https://swarajt2.github.io/blog/zero-browser-b2b-lead-enrichment-in-node-js-extracting-contact-emails-te.html" />
+<meta property="og:site_name" content="ST2" />
+<link rel="alternate" type="application/rss+xml" title="ST2 Engineering Blog RSS" href="https://swarajt2.github.io/blog/rss.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Zero-Browser B2B Lead Enrichment in Node.js: Extracting Contact Emails, Tech Stacks & Filtering Dead MX Hosts","description":"Enrich business domains in milliseconds using pure Node.js fetch + dns/promises — detect Shopify/WordPress/GA4, extract valid emails, and drop domains with dead mail records.","datePublished":"2027-01-01T10:00:02.142Z","author":{"@type":"Organization","name":"ST2","url":"https://swarajt2.github.io/"},"mainEntityOfPage":"https://swarajt2.github.io/blog/zero-browser-b2b-lead-enrichment-in-node-js-extracting-contact-emails-te.html"}</script>
+<style>
+:root{--bg:#07090f;--panel:#0d121c;--panel2:#121927;--line:#1d2638;--text:#e6ecf7;--mute:#93a1ba;--cyan:#22d3ee;--indigo:#818cf8;--emerald:#34d399}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(760px 360px at 15% -5%,rgba(34,211,238,.1),transparent),radial-gradient(640px 340px at 90% 0,rgba(129,140,248,.12),transparent)}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:800;color:#fff;font-size:16px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.nav a{color:var(--mute)}.nav a:hover{color:#fff;text-decoration:none}
+main{padding:36px 0 64px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.32);color:#c7d2fe}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.lead{color:var(--mute);font-size:17px;margin:0 0 28px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+article h2{font-size:22px;margin:28px 0 10px;color:#fff;letter-spacing:-.01em}
+article h3{font-size:18px;margin:22px 0 8px;color:#fff}
+article p{margin:0 0 14px;color:#d6deee}
+article ul,article ol{margin:0 0 16px;padding-left:22px;color:#d6deee}
+article li{margin:5px 0}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:#141c2c;border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:#c7d2fe;word-break:break-word}
+article blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--cyan);background:rgba(34,211,238,.06);border-radius:0 8px 8px 0;color:var(--mute)}
+article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.codewrap{margin:16px 0;background:#04070d;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.codebar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#0b101b;border-bottom:1px solid var(--line);font:600 11.5px ui-monospace,monospace;color:var(--mute);text-transform:uppercase}
+.copy-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:11.5px;cursor:pointer}
+.copy-btn.ok{color:var(--emerald);border-color:var(--emerald)}
+.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dbe4f5}
+.codewrap pre code{background:none;border:0;padding:0;word-break:normal}
+.tbl-wrap{width:100%;overflow-x:auto;margin:16px 0}
+table{width:100%;min-width:460px;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:12px;text-transform:uppercase}
+.cta-box{margin-top:28px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:16px;padding:24px}
+.cta-box h2{margin:0 0 8px;font-size:21px;color:#fff}
+.cta-box p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);color:#fff;background:var(--panel2)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--indigo));color:#04060b;border:0}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.post-grid{display:grid;gap:14px}
+.post-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
+.post-card:hover{border-color:var(--cyan);text-decoration:none}
+.post-card h2{margin:0 0 8px;font-size:20px;color:#fff}
+.post-card p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:600px){article{padding:18px}.btn-row .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://swarajt2.github.io/"><img src="https://swarajt2.github.io/st2-logo.svg" alt="ST2" width="26" height="26" />ST2</a>
+  <nav class="nav">
+    <a href="https://swarajt2.github.io/blog/">Blog</a>
+    <a href="https://swarajt2.github.io/micro-apis/">REST APIs</a>
+    <a href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Apify Actors</a>
+    <a href="https://swarajt2.github.io/">All Tools</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="meta"><span>2027-01-01</span><span>·</span><span>ST2 Engineering</span><span class="tag">#nodejs</span><span class="tag">#apify</span><span class="tag">#javascript</span><span class="tag">#webdev</span></div>
+  <h1>Zero-Browser B2B Lead Enrichment in Node.js: Extracting Contact Emails, Tech Stacks &amp; Filtering Dead MX Hosts</h1>
+  <p class="lead">Enrich business domains in milliseconds using pure Node.js fetch + dns/promises — detect Shopify/WordPress/GA4, extract valid emails, and drop domains with dead mail records.</p>
+  <article>
+<p>If you need to enrich 500 business domains with contact emails, social links, CMS/analytics tech stack, and email deliverability checks, spinning up headless browsers is overkill. Over 90% of company homepages and <code>/contact</code> pages include their contact details and tech footprints directly in the raw HTML.</p>
+<p>Combining capped streaming <code>fetch()</code> with Node's built-in <code>dns/promises</code> module lets you enrich hundreds of domains on a 512 MB worker.</p>
+<hr />
+<h2>1. Extract real emails and strip asset false positives</h2>
+<p>A naive regex matches Retina image filenames like <code>logo@2x.png</code> or Sentry DSNs. Filter out image/file extensions and placeholder addresses right away:</p>
+<div class="codewrap"><div class="codebar"><span>javascript</span><button type="button" class="copy-btn">Copy</button></div><pre><code>const BAD_EXT = /\.(png|jpe?g|webp|gif|svg|css|js|woff2?)$/i;
+const PLACEHOLDER = /^(your|name|email|example|test|user)@|@(example|domain|yourdomain|sentry)\./i;
+
+export function extractCleanEmails(html) {
+  const text = String(html || '').replace(/&lt;script[\s\S]*?&lt;\/script&gt;/gi, ' ');
+  const found = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,12}/g) || [];
+  const uniq = new Set();
+  for (const raw of found) {
+    const e = raw.toLowerCase();
+    if (BAD_EXT.test(e) || PLACEHOLDER.test(e)) continue;
+    uniq.add(e);
+  }
+  return [...uniq];
+}</code></pre></div>
+<h2>2. Fingerprint CMS &amp; analytics stack from HTML</h2>
+<p>Simple signature checks against the raw HTML tell you what platform a site runs on without executing a single byte of third-party JavaScript:</p>
+<div class="codewrap"><div class="codebar"><span>javascript</span><button type="button" class="copy-btn">Copy</button></div><pre><code>export function detectTechStack(html) {
+  const h = String(html || '');
+  const stack = [];
+  if (/wp-content\/|wp-includes\//i.test(h)) stack.push('WordPress');
+  if (/woocommerce/i.test(h)) stack.push('WooCommerce');
+  if (/cdn\.shopify\.com|Shopify\.theme/i.test(h)) stack.push('Shopify');
+  if (/webflow\.com|data-wf-site/i.test(h)) stack.push('Webflow');
+  if (/googletagmanager\.com\/gtm\.js/i.test(h)) stack.push('Google Tag Manager');
+  if (/connect\.facebook\.net\/.*fbevents\.js/i.test(h)) stack.push('Meta Pixel');
+  return stack;
+}</code></pre></div>
+<h2>3. Check live MX + SPF records before storing an email</h2>
+<p>Many small-business domains list an email address on their footer long after their mail hosting expired. Checking <code>resolveMx</code> and <code>resolveTxt</code> via <code>node:dns/promises</code> drops dead domains immediately:</p>
+<div class="codewrap"><div class="codebar"><span>javascript</span><button type="button" class="copy-btn">Copy</button></div><pre><code>import dns from 'node:dns/promises';
+
+export async function checkDomainMailHealth(email) {
+  const domain = String(email || '').split('@')[1]?.toLowerCase();
+  if (!domain) return { ok: false, reason: 'invalid_email' };
+  try {
+    const mx = await dns.resolveMx(domain);
+    const primary = mx.filter(m =&gt; m.exchange &amp;&amp; m.exchange !== '.').sort((a, b) =&gt; a.priority - b.priority)[0];
+    if (!primary) return { ok: false, reason: 'no_mx' };
+    let hasSpf = false;
+    try {
+      const txt = await dns.resolveTxt(domain);
+      hasSpf = txt.some(r =&gt; /^v=spf1\b/i.test(r.join('')));
+    } catch {}
+    return { ok: true, mxHost: primary.exchange.replace(/\.$/, ''), hasSpf };
+  } catch {
+    return { ok: false, reason: 'dns_error' };
+  }
+}</code></pre></div>
+<h2>Hosted Apify Actors &amp; API</h2>
+<p>If you'd rather run this at scale without managing concurrency or retries:</p>
+<ul><li><strong>Website Contact &amp; Tech Enricher (Apify Actor):</strong> <a href="https://apify.com/swarajt2/st2-website-contact-tech-enricher" target="_blank" rel="noopener noreferrer">https://apify.com/swarajt2/st2-website-contact-tech-enricher</a></li><li><strong>Email &amp; Domain Hygiene Enricher (Apify Actor):</strong> <a href="https://apify.com/swarajt2/st2-email-domain-enricher" target="_blank" rel="noopener noreferrer">https://apify.com/swarajt2/st2-email-domain-enricher</a></li><li><strong>MailGuard Email Hygiene REST API (RapidAPI):</strong> <a href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene" target="_blank" rel="noopener noreferrer">https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene</a></li></ul>
+  </article>
+  <section class="cta-box">
+    <h2>Skip the boilerplate — run ST2 tools in production</h2>
+    <p>Explore our live zero-browser Apify Store Actors (Pay-Per-Event), RapidAPI edge endpoints (free 100 req/mo tier), and local-first developer tools.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://apify.com/swarajt2" target="_blank" rel="noopener noreferrer">Browse ST2 Apify Actors →</a>
+      <a class="btn" href="https://swarajt2.github.io/micro-apis/">REST API Docs (RapidAPI)</a>
+      <a class="btn" href="https://swarajt2.github.io/">All ST2 Products</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">&copy; 2026 ST2 · <a href="https://swarajt2.github.io/blog/">All Articles</a> · <a href="https://swarajt2.github.io/blog/rss.xml">RSS Feed</a> · <a href="https://github.com/swarajt2">GitHub</a></div></footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var code=b.closest('.codewrap').querySelector('pre').textContent;
+    navigator.clipboard.writeText(code).then(function(){
+      b.textContent='Copied ✓';b.classList.add('ok');
+      setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
