@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Zero-Browser B2B Lead Enrichment in Node.js: Extracting Contact Emails, Tech Stacks &amp; Filtering Dead MX Hosts</title>
+    <link>https://swarajt2.github.io/blog/zero-browser-b2b-lead-enrichment-in-node-js-extracting-contact-emails-te.html</link>
+    <guid>https://swarajt2.github.io/blog/zero-browser-b2b-lead-enrichment-in-node-js-extracting-contact-emails-te.html</guid>
+    <pubDate>Fri, 01 Jan 2027 10:00:02 GMT</pubDate>
+    <description>Enrich business domains in milliseconds using pure Node.js fetch + dns/promises — detect Shopify/WordPress/GA4, extract valid emails, and drop domains with dead mail records.</description>
+  </item>
+  <item>
     <title>Handling India CGST + SGST vs IGST Rounding &amp; Place-of-Supply Edge Cases in WooCommerce</title>
     <link>https://swarajt2.github.io/blog/handling-india-cgst-sgst-vs-igst-rounding-place-of-supply-edge-cases-in-.html</link>
     <guid>https://swarajt2.github.io/blog/handling-india-cgst-sgst-vs-igst-rounding-place-of-supply-edge-cases-in-.html</guid>
