@@ -1,49 +1,83 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>White-label accessibility and speed fixes for agencies | ST2 Studio</title><meta name="description" content="Free unbranded WCAG and speed audit with a paste-in fix patch for one client site. $149 flat per site for the full set of code changes."><link rel="canonical" href="https://swarajt2.github.io/agency-audits.html">
-<meta property="og:title" content="White-label accessibility and speed fixes for agencies | ST2 Studio"><meta property="og:description" content="Free unbranded WCAG and speed audit with a paste-in fix patch for one client site. $149 flat per site for the full set of code changes."><meta property="og:type" content="website"><meta property="og:image" content="https://swarajt2.github.io/st2-logo-512.png">
+<title>White-label accessibility and speed fixes for agencies | ST2 Studio</title><meta name="description" content="Run a free instant unbranded WCAG 2.1 & speed audit on any client site. $149 flat per site for full native HTML/CSS/JS code fixes."><link rel="canonical" href="https://swarajt2.github.io/agency-audits.html">
+<meta property="og:title" content="White-label accessibility and speed fixes for agencies | ST2 Studio"><meta property="og:description" content="Run a free instant unbranded WCAG 2.1 & speed audit on any client site. $149 flat per site for full native HTML/CSS/JS code fixes."><meta property="og:type" content="website"><meta property="og:image" content="https://swarajt2.github.io/st2-logo-512.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#1c2430;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main,header,footer{max-width:740px;margin:0 auto;padding:0 20px}
+main,header,footer{max-width:780px;margin:0 auto;padding:0 20px}
 header{padding-top:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 header a{text-decoration:none;color:#1c2430}
 header .subnav{font-size:14px;font-weight:500;color:#5b6474}
-h1{font-size:clamp(30px,6vw,42px);line-height:1.15;margin:40px 0 14px}
-h2{font-size:22px;margin:40px 0 10px}
-.lead{font-size:19px;color:#465063}
-.btn{display:inline-block;background:#1d4ed8;color:#fff;padding:13px 22px;border-radius:8px;font-weight:600;text-decoration:none;margin:10px 8px 10px 0}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.15;margin:36px 0 12px}
+h2{font-size:22px;margin:38px 0 10px}
+.lead{font-size:19px;color:#465063;margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#1d4ed8;color:#fff;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:0;font-size:15.5px;cursor:pointer;margin:6px 8px 6px 0}
+.btn:hover{background:#1e40af}
 .btn.sec{background:#f1f5f9;color:#1c2430;border:1px solid #cbd5e1}
+.btn.sec:hover{background:#e2e8f0}
+.btn:disabled{opacity:.6;cursor:wait}
 a{color:#1d4ed8}
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 li{margin:6px 0}
+.live-box{border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:20px;margin:20px 0 10px}
+.live-box h2{margin:0 0 6px;font-size:19px;color:#0f172a}
+.live-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.live-form input{flex:1;min-width:220px;padding:11px 14px;border:1px solid #93c5fd;border-radius:8px;font-size:16px;background:#fff;color:#0f172a}
+.live-form .btn{margin:0}
+.err{color:#b91c1c;font-size:14px;margin-top:10px;font-weight:500}
+.hidden{display:none}
 .sample{border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;margin:16px 0 8px;background:#f8fafc}
 .sample-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:#fff;border-bottom:1px solid #e2e8f0}
 .sample-top strong{font-size:15px}
 .sample-top .muted{font-size:13px;color:#64748b}
 .badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.badge.good{background:#dcfce7;color:#166534;border-color:#86efac}
+.badge.bad{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
 .sample-body{padding:16px 18px}
 .sample-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
 .metric{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px}
 .metric .n{font-size:22px;font-weight:700;line-height:1.1;color:#0f172a}
 .metric .l{font-size:12px;color:#64748b;margin-top:3px}
+.issue-list{margin:10px 0 14px;padding-left:20px;font-size:14.5px}
+.issue-list li{margin:6px 0}
+.sev{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;padding:1px 6px;border-radius:4px;margin-right:6px;background:#fee2e2;color:#991b1b}
+.sev.medium{background:#fef3c7;color:#92400e}
 .sample pre{margin:10px 0 0;background:#0f172a;color:#e2e8f0;padding:13px 14px;border-radius:8px;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
 .note{font-size:14px;color:#5b6474}
+.copy-row{display:inline-flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:14px;margin-top:6px}
+.copy-row code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#0f172a}
+.copy-row button{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:4px 9px;font-size:12.5px;cursor:pointer;color:#1c2430;font-weight:600}
 footer{margin-top:56px;padding-bottom:36px;color:#5b6474;font-size:15px}
+@media print {
+  header, footer, .no-print, #sample-static { display:none !important; }
+  body { background:#fff; }
+  .sample { border:1px solid #94a3b8; }
+}
 </style></head>
 <body>
 <header><a href="/">ST2 Studio</a><a class="subnav" href="/">All tools →</a></header>
 <main>
-<h1>Accessibility and speed fixes your agency can hand over as its own</h1>
-<p class="lead">Send one client site and get a free unbranded WCAG 2.1 &amp; speed audit with a paste-in fix patch. If you want the full set of native code fixes done for a client site, it's a flat $149 per site.</p>
-<p>
-  <a class="btn" href="mailto:hello.st2studio@gmail.com?subject=Free%20white-label%20audit&amp;body=Site%20to%20check%3A%20">Get a free audit</a>
-  <a class="btn sec" href="#sample">See sample report</a>
-</p>
+<div class="no-print">
+  <h1>Accessibility and speed fixes your agency can hand over as its own</h1>
+  <p class="lead">Run a free instant unbranded WCAG 2.1 &amp; speed check on any client site right now. Need every defect fixed cleanly in native code (never a JS overlay)? Flat <strong>$149 per site</strong>, 48-hour delivery.</p>
 
-<section id="sample">
+  <section class="live-box" aria-label="Free instant client site WCAG audit">
+    <h2>Test any client site free (3 seconds, no sign-up)</h2>
+    <p class="note" style="margin:0;">Generates an unbranded print-to-PDF WCAG 2.1 AA &amp; HTML bloat report you can hand straight to your client.</p>
+    <form id="audit-form" class="live-form">
+      <input id="audit-url" type="text" placeholder="https://your-client-site.co.uk" autocomplete="url" required />
+      <button id="audit-btn" type="submit" class="btn">Run Free Audit</button>
+    </form>
+    <div id="audit-err" class="err hidden"></div>
+  </section>
+</div>
+
+<section id="live-result" class="hidden" aria-live="polite"></section>
+
+<section id="sample-static">
 <h2>What your team receives (sample unbranded report)</h2>
-<p class="note">Every free audit arrives as a clean, print-to-PDF HTML page with zero ST2 branding so you can forward it directly to a client.</p>
+<p class="note">Every audit arrives as a clean, print-to-PDF HTML page with zero ST2 branding so you can forward it directly to a client.</p>
 <div class="sample" aria-label="Sample unbranded accessibility audit preview">
   <div class="sample-top">
     <div><strong>Accessibility &amp; Speed Audit — example-client.co.uk</strong><div class="muted">Unbranded white-label report · Sample data</div></div>
@@ -68,24 +102,113 @@ footer{margin-top:56px;padding-bottom:36px;color:#5b6474;font-size:15px}
 </div>
 </section>
 
-<section><h2>What's in the free audit</h2><ul>
-<li>Missing image alt text, unlabeled form inputs, empty icon links and buttons, headings and page language</li>
-<li>Mobile viewport and pinch-to-zoom blocks (WCAG 1.4.4)</li>
-<li>Oversized HTML payloads and render-blocking head scripts</li>
-<li>Ready-to-paste code for the issues that can be patched safely, plus a clear list of items needing a manual edit</li>
-</ul></section>
-
+<div class="no-print">
 <section><h2>What the $149 fix pack covers</h2>
-<p>I work through every structural issue in the report for one client site and send back clean, native code changes (HTML/CSS/JS — never a JS accessibility overlay) for your team to review and deploy. Turnaround is 48 hours, with zero ST2 branding.</p>
+<ul>
+<li>Clean native code fixes (HTML/CSS/JS — never a third-party JS overlay) for every structural issue in the report</li>
+<li>Missing image alt text audit list, form input labels, icon button/link accessible names, heading hierarchy, language tag, mobile zoom &amp; focus rings</li>
+<li>HTML bloat &amp; render-blocking head script cleanup recommendations</li>
+<li>Delivered in 48 hours with zero ST2 branding so your team can review, apply, and bill your client directly</li>
+</ul>
 </section>
 
 <section><h2>What it isn't</h2>
-<p>Automated checks find only structural HTML issues, not every accessibility requirement. This is not a legal opinion or a certificate of WCAG, ADA or EU Accessibility Act (EAA) compliance.</p>
+<p>Automated HTML checks catch structural defects only, not every manual accessibility requirement. This is not a legal opinion or a certificate of WCAG, ADA or EU Accessibility Act (EAA) compliance.</p>
 </section>
 
-<section><h2>Ready to order?</h2>
-<p><a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NubknoqGr0bjtyEttpyC?quantity=1">Order a $149 Fix Pack</a></p>
-<p>One-time payment via Dodo Payments. Reply with the client URL after ordering, or email <a href="mailto:hello.st2studio@gmail.com">hello.st2studio@gmail.com</a> for a free sample audit first.</p>
+<section><h2>Ready to order a $149 Fix Pack?</h2>
+<p><a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NubknoqGr0bjtyEttpyC?quantity=1">Order $149 Fix Pack (One-Time)</a></p>
+<p class="note">One-time payment via Dodo Payments. After ordering, email your client URL (or ask questions first):</p>
+<div class="copy-row">
+  <code id="contact-email">hello.st2studio@gmail.com</code>
+  <button type="button" id="copy-email-btn">Copy email</button>
+  <a href="mailto:hello.st2studio@gmail.com?subject=White-label%20WCAG%20Fix%20Pack&amp;body=Client%20site%20URL%3A%20" style="font-size:13px;">Open mail app</a>
+</div>
 </section>
+</div>
 </main>
-<footer>ST2 Studio is an independent web studio run by Swaraj, based in India and working with agencies by email.</footer><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dbde1347e7f34525b1faff6d1cda7ac2"}'></script><!-- End Cloudflare Web Analytics --></body></html>
+<footer>ST2 Studio is an independent web studio run by Swaraj, based in India and working with agencies by email.</footer>
+
+<script>
+(function () {
+  const form = document.getElementById('audit-form');
+  const input = document.getElementById('audit-url');
+  const btn = document.getElementById('audit-btn');
+  const errEl = document.getElementById('audit-err');
+  const outEl = document.getElementById('live-result');
+  const copyBtn = document.getElementById('copy-email-btn');
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('hello.st2studio@gmail.com');
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => (copyBtn.textContent = 'Copy email'), 1800);
+    } catch {
+      copyBtn.textContent = 'hello.st2studio@gmail.com';
+    }
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let raw = input.value.trim();
+    if (!raw) return;
+    if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+    errEl.classList.add('hidden');
+    btn.disabled = true;
+    btn.textContent = 'Auditing…';
+    try {
+      const resp = await fetch('https://compliance-audit-api.swaraj-throw.workers.dev/audit?url=' + encodeURIComponent(raw));
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) throw new Error(data.error || 'Could not fetch that URL. Check the address and try again.');
+      const a = data.accessibility || {};
+      const ch = a.checks || {};
+      const issues = Array.isArray(a.issues) ? a.issues : [];
+      const host = (() => { try { return new URL(data.final_url || raw).hostname; } catch { return raw; } })();
+      const score = Number(a.score ?? 0);
+      const badgeCls = score >= 85 ? 'badge good' : score >= 60 ? 'badge' : 'badge bad';
+      const emptyBtns = (ch.empty_links_buttons?.empty_links_count || 0) + (ch.empty_links_buttons?.empty_buttons_count || 0);
+      const htmlKb = Math.round((data.fetch_info?.bytes_read || 0) / 1024);
+
+      const issuesHtml = issues.length
+        ? '<ul class="issue-list">' + issues.map((iss) =>
+            `<li><span class="sev ${esc(iss.severity || '')}">${esc(iss.severity || 'issue')}</span><strong>${esc(iss.wcag_criterion || iss.id)}</strong> — ${esc(iss.message)}</li>`
+          ).join('') + '</ul>'
+        : '<p class="note">No structural HTML defects detected in the quick scan. Manual keyboard, contrast, and screen-reader testing is still recommended.</p>';
+
+      outEl.innerHTML = `
+        <div class="sample">
+          <div class="sample-top">
+            <div><strong>Accessibility &amp; Speed Audit — ${esc(host)}</strong><div class="muted">Unbranded client-ready report · Scanned ${new Date().toLocaleDateString()}</div></div>
+            <span class="${badgeCls}">WCAG Score ${score} / 100 · Grade ${esc(a.grade || '-')}</span>
+          </div>
+          <div class="sample-body">
+            <div class="sample-grid">
+              <div class="metric"><div class="n">${ch.images_alt?.missing_alt_count ?? 0}</div><div class="l">Images missing alt (of ${ch.images_alt?.total ?? 0})</div></div>
+              <div class="metric"><div class="n">${ch.form_labels?.unlabeled_count ?? 0}</div><div class="l">Unlabeled inputs (of ${ch.form_labels?.total_inputs ?? 0})</div></div>
+              <div class="metric"><div class="n">${emptyBtns}</div><div class="l">Empty icon links / buttons</div></div>
+              <div class="metric"><div class="n">${htmlKb} KB</div><div class="l">HTML payload · ${ch.viewport?.zoom_disabled ? 'Zoom blocked' : 'Zoom OK'}</div></div>
+            </div>
+            <strong>Detected structural findings (${issues.length}):</strong>
+            ${issuesHtml}
+            <div class="no-print" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NubknoqGr0bjtyEttpyC?quantity=1">Fix All Issues in Native Code — $149</a>
+              <button type="button" class="btn sec" onclick="window.print()">Print / Save Unbranded PDF</button>
+            </div>
+            <p class="note" style="margin:10px 0 0;">Automated HTML pre-check only; not a legal opinion or WCAG/EAA compliance certificate.</p>
+          </div>
+        </div>`;
+      outEl.classList.remove('hidden');
+      outEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      errEl.textContent = err.message || 'Audit failed.';
+      errEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Run Free Audit';
+    }
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dbde1347e7f34525b1faff6d1cda7ac2"}'></script><!-- End Cloudflare Web Analytics --></body></html>
