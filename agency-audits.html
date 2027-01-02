@@ -22,7 +22,10 @@ a{color:#1d4ed8}
 li{margin:6px 0}
 .live-box{border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:20px;margin:20px 0 10px}
 .live-box h2{margin:0 0 6px;font-size:19px;color:#0f172a}
-.live-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.live-label{display:block;font-size:14px;font-weight:600;color:#0f172a;margin:12px 0 6px}
+.live-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:0}
+.skip-link{position:absolute;left:-9999px;top:8px;background:#0f172a;color:#fff;padding:8px 12px;border-radius:6px;font-weight:600;text-decoration:none}
+.skip-link:focus{left:12px;z-index:100}
 .live-form input{flex:1;min-width:220px;padding:11px 14px;border:1px solid #93c5fd;border-radius:8px;font-size:16px;background:#fff;color:#0f172a}
 .live-form .btn{margin:0}
 .err{color:#b91c1c;font-size:14px;margin-top:10px;font-weight:500}
@@ -56,8 +59,9 @@ footer{margin-top:56px;padding-bottom:36px;color:#5b6474;font-size:15px}
 }
 </style></head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header><a href="/">ST2 Studio</a><a class="subnav" href="/">All tools →</a></header>
-<main>
+<main id="main">
 <div class="no-print">
   <h1>Accessibility and speed fixes your agency can hand over as its own</h1>
   <p class="lead">Run a free instant unbranded WCAG 2.1 &amp; speed check on any client site right now. Need every defect fixed cleanly in native code (never a JS overlay)? Flat <strong>$149 per site</strong>, 48-hour delivery.</p>
@@ -65,11 +69,14 @@ footer{margin-top:56px;padding-bottom:36px;color:#5b6474;font-size:15px}
   <section class="live-box" aria-label="Free instant client site WCAG audit">
     <h2>Test any client site free (3 seconds, no sign-up)</h2>
     <p class="note" style="margin:0;">Generates an unbranded print-to-PDF WCAG 2.1 AA &amp; HTML bloat report you can hand straight to your client.</p>
-    <form id="audit-form" class="live-form">
-      <input id="audit-url" type="text" placeholder="https://your-client-site.co.uk" autocomplete="url" required />
-      <button id="audit-btn" type="submit" class="btn">Run Free Audit</button>
+    <form id="audit-form">
+      <label class="live-label" for="audit-url">Public website URL to audit</label>
+      <div class="live-form">
+        <input id="audit-url" name="url" type="text" inputmode="url" placeholder="https://your-client-site.co.uk" autocomplete="url" aria-describedby="audit-err" required />
+        <button id="audit-btn" type="submit" class="btn">Run Free Audit</button>
+      </div>
     </form>
-    <div id="audit-err" class="err hidden"></div>
+    <div id="audit-err" class="err hidden" role="alert"></div>
   </section>
 </div>
 
