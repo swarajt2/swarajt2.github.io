@@ -4,6 +4,13 @@
   <link>https://swarajt2.github.io/blog/</link>
   <description>Code-first tutorials on AI/RAG pipelines, Apify Actors, RapidAPI edge APIs, and local-first tools.</description>
   <item>
+    <title>Automate Bulk On-Page SEO &amp; JSON-LD Schema Audits Across Hundreds of URLs in Pure Node.js</title>
+    <link>https://swarajt2.github.io/blog/automate-bulk-on-page-seo-json-ld-schema-audits-across-hundreds-of-urls-.html</link>
+    <guid>https://swarajt2.github.io/blog/automate-bulk-on-page-seo-json-ld-schema-audits-across-hundreds-of-urls-.html</guid>
+    <pubDate>Sat, 02 Jan 2027 10:00:02 GMT</pubDate>
+    <description>Audit titles, meta descriptions, canonical mismatches, OpenGraph tags, H1 counts, and invalid JSON-LD blocks across an entire sitemap without spinning up a browser.</description>
+  </item>
+  <item>
     <title>Zero-Browser B2B Lead Enrichment in Node.js: Extracting Contact Emails, Tech Stacks &amp; Filtering Dead MX Hosts</title>
     <link>https://swarajt2.github.io/blog/zero-browser-b2b-lead-enrichment-in-node-js-extracting-contact-emails-te.html</link>
     <guid>https://swarajt2.github.io/blog/zero-browser-b2b-lead-enrichment-in-node-js-extracting-contact-emails-te.html</guid>
